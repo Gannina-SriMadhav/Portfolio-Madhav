@@ -277,7 +277,11 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 .act-card { position: relative; flex: 0 0 clamp(300px, 27vw, 480px); min-height: 42vh; padding: 2rem; border: 1px solid var(--line-2); display: flex; flex-direction: column; background: rgba(8,8,8,.6); transition: border-color .4s, background .4s; }
 .act-card:hover { border-color: var(--red); background: #0a0a0a; }
 .act-no { position: absolute; top: 1.4rem; right: 1.4rem; }
-.act-icon { font-size: 2.2rem; margin-bottom: auto; padding-bottom: 3rem; filter: grayscale(1) contrast(1.2); transition: filter .4s; } .act-card:hover .act-icon { filter: none; }
+.act-icon { margin-bottom: auto; padding-bottom: 3rem; }
+.act-glyph { width: 64px; height: 64px; display: block; transition: transform .4s steps(4); }
+.g-fg { fill: #cfcfcf; } .g-red { fill: var(--red); }
+.act-card:hover .act-glyph { transform: translateY(-6px); }
+.act-card:hover .g-fg { fill: #fff; }
 .act-card h3 { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 2.4vw, 2.5rem); line-height: 1; text-transform: uppercase; margin-bottom: .9rem; }
 .act-card p { color: var(--dim); font-size: .92rem; }
 .act-bar { margin: 5vh var(--pad) 0; height: 1px; background: var(--line); } .act-bar i { display: block; height: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; }
