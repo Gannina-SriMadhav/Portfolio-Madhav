@@ -9,10 +9,10 @@ import { mailtoFallback, sendMessage } from '../lib/sendMessage';
 const EMAIL = 'madhav.gannina21@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/madhavgannina/';
 
-/* Hub = Vijayawada. Every other node is a place I'm open to connect with. */
+/* Hub = Rajahmundry (home base). Every other node is a place I'm open to connect with. */
 const CITIES = [
-  { id: 'vij', name: 'Vijayawada', tag: 'BASE', lat: 16.5062, lon: 80.648, tz: 'Asia/Kolkata' },
-  { id: 'raj', name: 'Rajahmundry', tag: 'HOME', lat: 17.0005, lon: 81.804, tz: 'Asia/Kolkata' },
+  { id: 'vij', name: 'Vijayawada', tag: 'INDIA', lat: 16.5062, lon: 80.648, tz: 'Asia/Kolkata' },
+  { id: 'raj', name: 'Rajahmundry', tag: 'BASE', lat: 17.0005, lon: 81.804, tz: 'Asia/Kolkata' },
   { id: 'hyd', name: 'Hyderabad', tag: 'INDIA', lat: 17.385, lon: 78.4867, tz: 'Asia/Kolkata' },
   { id: 'blr', name: 'Bengaluru', tag: 'INDIA', lat: 12.9716, lon: 77.5946, tz: 'Asia/Kolkata' },
   { id: 'bom', name: 'Mumbai', tag: 'INDIA', lat: 19.076, lon: 72.8777, tz: 'Asia/Kolkata' },
@@ -21,7 +21,8 @@ const CITIES = [
   { id: 'nyc', name: 'New York', tag: 'USA', lat: 40.7128, lon: -74.006, tz: 'America/New_York' },
   { id: 'syd', name: 'Sydney', tag: 'AUSTRALIA', lat: -33.8688, lon: 151.2093, tz: 'Australia/Sydney' },
 ];
-const HUB = 'vij';
+const HUB = 'raj';
+const IN_INDIA = new Set(['raj', 'vij', 'hyd', 'blr', 'bom']);
 
 const km = (a, b) => {
   const r = Math.PI / 180;
@@ -38,12 +39,14 @@ const useClock = () => {
 const ContactPage = () => {
   const root = useRef(null);
   const [active, setActive] = useState(HUB);
+  const [scope, setScope] = useState('india'); // 'india' = regional zoom, 'world' = whole planet
+  const pick = (id) => { setActive(id); setScope(IN_INDIA.has(id) ? 'india' : 'world'); };
   const [msg, setMsg] = useState({ name: '', email: '', text: '' });
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [toast, setToast] = useState(null);
   const toastRef = useRef(null);
   const now = useClock();
-  const hub = CITIES[0];
+  const hub = CITIES.find((c) => c.id === HUB);
   const current = CITIES.find((c) => c.id === active);
 
   const fmt = useMemo(() => Object.fromEntries(CITIES.map((c) => [c.id, new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: c.tz })])), []);
@@ -102,7 +105,7 @@ const ContactPage = () => {
           <p className="px cp-fade"><span className="red">08</span> / CONNECT</p>
           <Split as="h1" className="cp-title" text={'LET’S\nCONNECT.'} />
           <p className="cp-lead cp-fade">
-            Internships, full-time roles, collaborations or just a hello — pick a channel. I answer from Vijayawada,
+            Internships, full-time roles, collaborations or just a hello — pick a channel. I answer from Rajahmundry,
             and the globe shows every place I&rsquo;m happy to connect with.
           </p>
 
@@ -135,7 +138,10 @@ const ContactPage = () => {
 
         <section className="cp-right">
           <div className="cp-globe-wrap">
-            <Globe cities={CITIES} hubId={HUB} activeId={active} onSelect={setActive} />
+            <Globe cities={CITIES} hubId={HUB} activeId={active} zoom={scope === 'india' ? 3.3 : 1} onSelect={pick} />
+            <button type="button" className="cp-scope px" onClick={() => setScope(scope === 'india' ? 'world' : 'india')} data-cursor="VIEW">
+              {scope === 'india' ? '◎ World view' : '◎ India view'}
+            </button>
             <div className="cp-hud">
               <span className="px">{hub.name.toUpperCase()} ⟷ {current.name.toUpperCase()}</span>
               <b>{current.id === HUB ? 'HOME BASE' : `${km(hub, current).toLocaleString()} KM`}</b>
@@ -145,7 +151,7 @@ const ContactPage = () => {
           <ul className="cp-cities cp-fade">
             {CITIES.map((c) => (
               <li key={c.id}>
-                <button className={`cp-city${c.id === active ? ' is-active' : ''}`} onClick={() => setActive(c.id)} data-cursor="">
+                <button className={`cp-city${c.id === active ? ' is-active' : ''}`} onClick={() => pick(c.id)} data-cursor="">
                   <span className="cp-city-name">{c.name}</span>
                   <span className="px cp-city-tag">{c.tag}</span>
                   <span className="cp-city-time">{fmt[c.id].format(now)}</span>

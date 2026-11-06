@@ -392,7 +392,7 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 .cp-form .btn { cursor: inherit; justify-self: start; }
 .cp-right { position: sticky; top: 1.5rem; }
 .cp-globe-wrap { position: relative; }
-.globe { width: 100%; aspect-ratio: 1; display: block; touch-action: pan-y; }
+.globe { width: 100%; aspect-ratio: 1; display: block; touch-action: pan-y; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-2), 0 0 90px rgba(225,6,0,.18); }
 .cp-hud { position: absolute; left: 0; bottom: 4%; display: grid; gap: .3rem; }
 .cp-hud b { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 3.4vw, 3rem); line-height: 1; }
 .cp-cities { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; margin-top: 1rem; }
@@ -434,3 +434,5 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 .icon-btn:hover::before { transform: translateY(0); }
 .cp-toast-act { display: inline-block; margin-top: .6rem; font-family: var(--pixel); font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: #fff; border-bottom: 1px solid var(--red); padding-bottom: .15rem; }
 .cp-toast-act:hover { color: var(--red); }
+.cp-scope { position: absolute; right: 0; bottom: 4%; padding: .7rem 1rem; border: 1px solid var(--line-2); background: rgba(5,5,5,.7); color: var(--fg); transition: background .3s, border-color .3s; }
+.cp-scope:hover { background: var(--red); border-color: var(--red); }
