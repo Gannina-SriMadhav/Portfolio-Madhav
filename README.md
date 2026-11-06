@@ -28,7 +28,7 @@ Built with React, Vite and GSAP, with a GPU-rendered particle portrait as the ce
 | 01 | About | Profile statement, stats (CGPA, projects, certifications), interests |
 | 02 | Experience | RamTech Solutions internship, Smart Indian Hackathon |
 | 03 | Skills | Languages, web development, data science, tools, concepts |
-| 04 | Projects | Four projects with live demo / source links where available |
+| 04 | Projects | Three projects with live demo / source links where available |
 | 05 | Education | B.Tech (AI & Data Science), Intermediate |
 | 06 | Credentials | Certificates from HP, Deloitte, Infosys, Oracle, AWS, Cisco |
 | 07 | Beyond Code | Leadership, events, social internship, gaming & competitive programming |

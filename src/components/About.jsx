@@ -5,13 +5,13 @@ const LEAD =
 
 const stats = [
   { to: 9.3, dec: 1, sup: '/10', label: 'CGPA' },
-  { to: 4, dec: 0, sup: '+', label: 'Live Projects' },
+  { to: 3, dec: 0, sup: '', label: 'Live Projects' },
   { to: 7, dec: 0, sup: '', label: 'Certifications' },
 ];
 
 const interests = [
   { title: 'AI & Data Science', body: 'Studying Artificial Intelligence & Data Science at KL University while turning raw data into decisions.' },
-  { title: 'Full-stack products', body: 'React, Node.js and Spring Boot applications shipped live, from career tools to healthcare platforms.' },
+  { title: 'Full-stack products', body: 'React, Node.js and Spring Boot applications shipped live, from analytics dashboards to healthcare platforms.' },
   { title: 'Data storytelling', body: 'Tableau and Python dashboards that make complex datasets clear for non-technical stakeholders.' },
 ];
 

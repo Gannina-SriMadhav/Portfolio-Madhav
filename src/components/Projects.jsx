@@ -21,17 +21,6 @@ const DashboardArt = () => (
   </Chrome>
 );
 
-const CareerArt = () => (
-  <Chrome title="career-assessment.app">
-    <div className="pv-career">
-      {['React.js', 'Node.js', 'MongoDB', 'UI / UX', 'Data', 'Cloud'].map((t, i) => (
-        <div className="pv-card" key={t} style={{ '--i': i }}><b>{t}</b><span /><span /></div>
-      ))}
-      <div className="pv-ring" />
-    </div>
-  </Chrome>
-);
-
 const MedicalArt = () => (
   <Chrome title="virtual-consultation.app">
     <div className="pv-medical">
@@ -56,7 +45,7 @@ const AnalyticsArt = () => (
   </Chrome>
 );
 
-const ART = { dashboard: DashboardArt, career: CareerArt, medical: MedicalArt, analytics: AnalyticsArt };
+const ART = { dashboard: DashboardArt, medical: MedicalArt, analytics: AnalyticsArt };
 
 /* ── Content (unchanged) ─────────────────────────────────────────────────── */
 
@@ -68,15 +57,7 @@ const projects = [
     tags: ['Tableau', 'BI', 'Jan–May 2025'],
   },
   {
-    num: '02', art: 'career',
-    name: 'Career Assessment Tool',
-    desc: 'React.js web app mapping user interests and skills to curated career paths via a rule-based recommendation engine. Clean, accessible UI with personalized output panels for students and early-career seekers.',
-    tags: ['React.js', 'Node.js', 'MongoDB', 'Aug–Dec 2025'],
-    liveLink: 'https://career-assessment-tool-2.onrender.com/',
-    githubLink: 'https://github.com/Gannina-SriMadhav/Career-Assessment-Tool',
-  },
-  {
-    num: '03', art: 'medical',
+    num: '02', art: 'medical',
     name: 'Medical Virtual Consultation Platform',
     desc: 'Full-stack healthcare platform for virtual patient-doctor consultations, appointment management, and digital prescriptions. RBAC for four roles (Doctor, Patient, Pharmacist, Admin) with complete module-level workflows.',
     tags: ['Full-Stack', 'RBAC', 'Dec 2025–Jan 2026'],
@@ -84,7 +65,7 @@ const projects = [
     githubLink: 'https://github.com/Gannina-SriMadhav/Online-Virtual-Consultation-System-',
   },
   {
-    num: '04', art: 'analytics',
+    num: '03', art: 'analytics',
     name: 'Data Analytics Dashboard for Business Insights',
     desc: 'Python-based analytics dashboard using Matplotlib and Seaborn. End-to-end data pipeline including ingestion, cleaning, EDA, and visual reporting, reducing time-to-insight for business stakeholders significantly.',
     tags: ['Python', 'Seaborn', 'Jan–Feb 2026'],
@@ -135,7 +116,7 @@ const Project = ({ proj }) => {
     <article className="proj" ref={root}>
       <i className="row-rule" data-line />
       <div className="proj-head">
-        <span className="px proj-no">{proj.num} / 04</span>
+        <span className="px proj-no">{proj.num} / {String(projects.length).padStart(2, "0")}</span>
         <Split as="h3" className="proj-name" text={proj.name.toUpperCase()} />
         <div className="proj-tags" data-reveal>
           {proj.tags.map((t) => <span key={t}>{t}</span>)}

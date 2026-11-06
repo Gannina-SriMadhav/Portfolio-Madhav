@@ -229,13 +229,6 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 .pv-bars span:nth-child(6) { background: linear-gradient(var(--red), #5a0300); }
 .pv-donut { align-self: center; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--red) 0 58%, #2b2b2b 58% 82%, #161616 82%); -webkit-mask: radial-gradient(circle, transparent 52%, #000 54%); mask: radial-gradient(circle, transparent 52%, #000 54%); opacity: 0; transform: rotate(-90deg) scale(.6); transition: all 1.4s var(--expo) .4s; }
 .is-in .pv-bars span { transform: scaleY(1); } .is-in .pv-donut { opacity: 1; transform: none; }
-.pv-career { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.5rem, 1.6vw, 1rem); height: 100%; position: relative; }
-.pv-card { background: #111; border: 1px solid #222; padding: .7rem; display: flex; flex-direction: column; gap: .5rem; justify-content: flex-end; opacity: 0; transform: translateY(20px); transition: all 1s var(--expo) calc(var(--i) * .1s + .2s); }
-.pv-card b { color: #ddd; font-size: clamp(.6rem, 1.3vw, .95rem); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
-.pv-card span { height: 4px; background: #262626; } .pv-card span:last-child { width: 60%; background: var(--red); }
-.pv-ring { position: absolute; right: 3%; top: 5%; width: clamp(36px, 8vw, 80px); aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--red) 0 72%, #222 0); -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%); mask: radial-gradient(circle, transparent 58%, #000 60%); animation: spin 12s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.is-in .pv-card { opacity: 1; transform: none; }
 .pv-medical { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr auto; gap: clamp(.5rem, 1.6vw, 1rem); height: 100%; }
 .pv-role { background: #111; border: 1px solid #222; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem; opacity: 0; transform: scale(.88); transition: all 1s var(--expo) calc(var(--i) * .12s + .2s); }
 .pv-role i { width: clamp(18px, 3.5vw, 38px); aspect-ratio: 1; background: #e3e3e3; } .pv-role:nth-child(1) i { background: var(--red); }
@@ -341,9 +334,9 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 
 /* ══════════════ REDUCED MOTION ══════════════ */
 @media (prefers-reduced-motion: reduce) {
-  .grain, .hero-scroll b, .dot, .pv-ring { animation: none; }
+  .grain, .hero-scroll b, .dot { animation: none; }
   *, *::before, *::after { transition-duration: .001ms !important; }
-  .pv-bars span, .pv-card, .pv-role, .pv-donut { transform: none; opacity: 1; }
+  .pv-bars span, .pv-role, .pv-donut { transform: none; opacity: 1; }
   .pv-ecg path, .pv-line { stroke-dashoffset: 0; }
 }
 
