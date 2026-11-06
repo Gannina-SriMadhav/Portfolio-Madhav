@@ -1,16 +1,105 @@
-# React + Vite
+# Sri Madhav Gannina — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A cinematic, dark-editorial developer portfolio for **Sri Madhav Gannina**, an AI & Data Science engineer.
+Built with React, Vite and GSAP, with a GPU-rendered particle portrait as the centrepiece.
 
-Currently, two official plugins are available:
+> **Theme:** dark futuristic minimalism × cinematic typography × experimental motion.
+> Deep black `#050505`, metallic silver type, a single crimson accent, film grain and pixel details.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Highlights
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Glitch intro** — a white dot ignites, the name flashes through words over TV static, then the shutters split open.
+- **Dot-matrix portrait** — the hero photo is converted into ~50k stippled particles and rendered with WebGL:
+  - background is removed automatically (flood-fill) and the photo is sharpened before dithering,
+  - particles assemble from static, scatter away from the cursor, shimmer under a scan line and dissolve into dust as you scroll.
+- **Cinematic typography** — oversized uppercase headlines, outlined / silver-to-crimson lettering, staggered character reveals.
+- **Scroll storytelling (GSAP + ScrollTrigger)** — parallax layers, word-by-word text lighting, count-up stats, letterbox image reveals, a pinned horizontal "Beyond Code" scene.
+- **Skills as kinetic tickers** — compact marquee rows that accelerate with scroll velocity.
+- **Interaction details** — custom cursor with contextual labels, magnetic buttons, pixel-art arrows and icons, per-letter hover rolls.
+- **Responsive & accessible** — phone-first layouts, full-screen mobile menu, `prefers-reduced-motion` support (animations are skipped and the final state is shown).
 
-## Expanding the ESLint configuration
+## Sections
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| # | Section | What's inside |
+|---|---------|---------------|
+| – | Hero | Name, role, summary, tags, résumé and contact buttons |
+| 01 | About | Profile statement, stats (CGPA, projects, certifications), interests |
+| 02 | Experience | RamTech Solutions internship, Smart Indian Hackathon |
+| 03 | Skills | Languages, web development, data science, tools, concepts |
+| 04 | Projects | Four projects with live demo / source links where available |
+| 05 | Education | B.Tech (AI & Data Science), Intermediate |
+| 06 | Credentials | Certificates from HP, Deloitte, Infosys, Oracle, AWS, Cisco |
+| 07 | Beyond Code | Leadership, events, social internship, gaming & competitive programming |
+| 08 | Contact | Email and LinkedIn |
+
+## Tech stack
+
+- [React 19](https://react.dev) + [Vite](https://vite.dev)
+- [GSAP](https://gsap.com) with ScrollTrigger and `@gsap/react`
+- WebGL (raw, no library) for the particle portrait
+- Canvas 2D for the background dust and the intro static
+- Plain CSS (custom properties, no framework)
+- [Lucide](https://lucide.dev) icons, Google Fonts: *Anton*, *Space Grotesk*, *Silkscreen*
+
+## Getting started
+
+```bash
+# install dependencies
+npm install
+
+# start the dev server
+npm run dev
+
+# lint
+npm run lint
+
+# production build (output in /dist)
+npm run build
+
+# preview the production build
+npm run preview
+```
+
+Requires Node.js 18+.
+
+## Project structure
+
+```
+public/                 résumé and certificate PDFs, favicon
+src/
+├─ assets/              hero photo
+├─ components/
+│  ├─ Loader.jsx        glitch intro + static
+│  ├─ Hero.jsx          title layers, parallax, intro timeline
+│  ├─ DotPortrait.jsx   WebGL particle portrait (sampling, dithering, shaders)
+│  ├─ Animations.jsx    global data-attribute driven scroll animations
+│  ├─ Particles.jsx     background dust field
+│  ├─ Cursor.jsx        custom cursor
+│  └─ …                 About, Experience, Skills, Projects, Education,
+│                       Credentials, Activities, Contact, Header, Marquee
+├─ lib/
+│  ├─ gsap.js           GSAP plugin registration + media queries
+│  └─ fx.jsx            Split text, Ticker, Magnetic, PixelArrow, SectionHead
+├─ index.css            theme and layout
+└─ main.jsx
+```
+
+## Customising
+
+- **Content** lives in each section component (arrays at the top of the file): projects in `Projects.jsx`, certificates in `Credentials.jsx`, experience in `Experience.jsx`, and so on.
+- **Portrait:** replace `src/assets/hero.png` with a 3:4 photo that has a fairly plain background; the dot portrait regenerates automatically. Tune density with `COLS` in `DotPortrait.jsx`.
+- **Accent colour:** change `--red` in `src/index.css` (the particle shader's ember colour is in `DotPortrait.jsx`).
+- **Animations:** add `data-reveal`, `data-line`, `data-count` or the `<Split />` component to any element to get the matching scroll animation.
+
+## Performance & accessibility notes
+
+- Portrait particles are animated entirely in the vertex shader — no per-frame CPU work per particle.
+- The background canvases pause while off-screen or when the tab is hidden.
+- Heavy pinned scenes are desktop-only; phones get lighter, swipeable layouts with fewer particles.
+- With `prefers-reduced-motion: reduce`, the intro, scroll animations and cursor effects are disabled and content is shown in its final state.
+
+## License
+
+Personal portfolio — all rights reserved. Please don't reuse the photo, résumé or personal content.
