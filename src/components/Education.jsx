@@ -1,44 +1,28 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { SectionHead } from '../lib/fx';
 
-const Education = () => {
-  return (
-    <section className="edu-section" id="education">
-      <div className="container">
-        <div className="sec-label">05 Education</div>
-        
-        <div className="edu-grid">
-          <motion.div 
-            className="edu-card hover-target"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="edu-sub">B.Tech - AI & Data Science</div>
-            <div className="edu-degree">KL University</div>
-            <div className="edu-inst">Andhra Pradesh, India</div>
-            <div className="edu-period">Jul 2024 - May 2028</div>
-            <div className="edu-score">9.3 <small>/ 10 CGPA</small></div>
-          </motion.div>
-          
-          <motion.div 
-            className="edu-card hover-target"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <div className="edu-sub">Intermediate - Class XII</div>
-            <div className="edu-degree">Tirumala Junior College</div>
-            <div className="edu-inst">Andhra Pradesh, India</div>
-            <div className="edu-period">Jun 2022 - May 2024</div>
-            <div className="edu-score">88.4<small>% Aggregate</small></div>
-          </motion.div>
-        </div>
+const items = [
+  { sub: 'B.Tech - AI & Data Science', name: 'KL University', place: 'Andhra Pradesh, India', period: 'Jul 2024 - May 2028', score: 9.3, dec: 1, unit: '/ 10 CGPA' },
+  { sub: 'Intermediate - Class XII', name: 'Tirumala Junior College', place: 'Andhra Pradesh, India', period: 'Jun 2022 - May 2024', score: 88.4, dec: 1, unit: '% Aggregate' },
+];
+
+const Education = () => (
+  <section className="section edu" id="education">
+    <div className="wrap">
+      <SectionHead no="05" label="Education" />
+      <div className="edu-grid">
+        {items.map((e, i) => (
+          <article className={`edu-item edu-${i + 1}`} key={e.name} data-reveal>
+            <i className="row-rule" />
+            <span className="px">{e.sub}</span>
+            <div className="edu-score"><span data-count={e.score} data-dec={e.dec}>{e.score}</span><small>{e.unit}</small></div>
+            <h3>{e.name}</h3>
+            <p>{e.place}</p>
+            <p className="edu-period">{e.period}</p>
+          </article>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Education;

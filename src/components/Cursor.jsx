@@ -1,66 +1,55 @@
-import React, { useEffect, useRef } from 'react';
+import { useRef } from 'react';
+import { gsap, useGSAP } from '../lib/gsap';
 
+/** Crimson dot + trailing ring. Grows over interactive elements and shows a label from `data-cursor`. */
 const Cursor = () => {
-  const cursorRef = useRef(null);
-  const glowRef = useRef(null);
+  const root = useRef(null);
+  const dot = useRef(null);
+  const ring = useRef(null);
+  const label = useRef(null);
 
-  useEffect(() => {
-    let animationFrameId;
-    let mouseX = 0;
-    let mouseY = 0;
-    let glowX = 0;
-    let glowY = 0;
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add('(pointer: fine)', () => {
+      const dx = gsap.quickTo(dot.current, 'x', { duration: 0.08, ease: 'none' });
+      const dy = gsap.quickTo(dot.current, 'y', { duration: 0.08, ease: 'none' });
+      const rx = gsap.quickTo(ring.current, 'x', { duration: 0.55, ease: 'power3.out' });
+      const ry = gsap.quickTo(ring.current, 'y', { duration: 0.55, ease: 'power3.out' });
 
-    const handleMouseMove = (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      
-      // Update the main cursor immediately for zero lag
-      if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-      }
-    };
-
-    const animateGlow = () => {
-      // Smooth interpolation for the outer reticle
-      glowX += (mouseX - glowX) * 0.15;
-      glowY += (mouseY - glowY) * 0.15;
-      
-      if (glowRef.current) {
-        glowRef.current.style.transform = `translate3d(${glowX}px, ${glowY}px, 0) translate(-50%, -50%)`;
-      }
-      
-      animationFrameId = requestAnimationFrame(animateGlow);
-    };
-
-    document.addEventListener('mousemove', handleMouseMove, { passive: true });
-    animateGlow();
-
-    return () => {
-      document.removeEventListener('mousemove', handleMouseMove);
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, []);
+      const move = (e) => { dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); };
+      const over = (e) => {
+        const t = e.target.closest?.('a, button, [data-cursor]');
+        if (!t) return;
+        const text = t.dataset?.cursor || '';
+        label.current.textContent = text;
+        gsap.to(ring.current, { scale: text ? 2.6 : 1.7, backgroundColor: text ? 'rgba(225,6,0,.95)' : 'rgba(225,6,0,0)', duration: 0.4, ease: 'power3.out' });
+        gsap.to(dot.current, { scale: text ? 0 : 0.5, duration: 0.3 });
+        gsap.to(label.current, { opacity: text ? 1 : 0, duration: 0.3 });
+      };
+      const out = (e) => {
+        if (!e.target.closest?.('a, button, [data-cursor]')) return;
+        gsap.to(ring.current, { scale: 1, backgroundColor: 'rgba(225,6,0,0)', duration: 0.4, ease: 'power3.out' });
+        gsap.to(dot.current, { scale: 1, duration: 0.3 });
+        gsap.to(label.current, { opacity: 0, duration: 0.2 });
+      };
+      window.addEventListener('pointermove', move, { passive: true });
+      document.addEventListener('pointerover', over);
+      document.addEventListener('pointerout', out);
+      gsap.set(root.current, { autoAlpha: 1 });
+      return () => {
+        window.removeEventListener('pointermove', move);
+        document.removeEventListener('pointerover', over);
+        document.removeEventListener('pointerout', out);
+        gsap.set(root.current, { autoAlpha: 0 });
+      };
+    });
+  }, { scope: root });
 
   return (
-    <>
-      <div className="cursor-reticle" ref={glowRef}>
-        <div className="cursor-reticle-inner">
-          <svg width="32" height="32" viewBox="0 0 40 40">
-            {/* Crosshair ticks */}
-            <line x1="20" y1="2" x2="20" y2="8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-            <line x1="20" y1="32" x2="20" y2="38" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-            <line x1="2" y1="20" x2="8" y2="20" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-            <line x1="32" y1="20" x2="38" y2="20" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-            {/* Central dotted circle */}
-            <circle cx="20" cy="20" r="10" stroke="currentColor" strokeWidth="1.5" fill="none" strokeDasharray="3 3" />
-          </svg>
-        </div>
-      </div>
-      <div className="cursor-dot" ref={cursorRef}>
-        <div className="cursor-dot-inner"></div>
-      </div>
-    </>
+    <div className="cursor" ref={root} aria-hidden="true">
+      <div className="cursor-ring" ref={ring}><span ref={label} /></div>
+      <div className="cursor-dot" ref={dot} />
+    </div>
   );
 };
 

@@ -1,96 +1,28 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { SectionHead, Ticker } from '../lib/fx';
 
-const Skills = () => {
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
+const categories = [
+  { label: 'Languages', items: ['Python 3', 'Java', 'JavaScript', 'SQL'] },
+  { label: 'Web Development', items: ['React.js', 'Node.js', 'Spring Boot', 'HTML5 / CSS3'] },
+  { label: 'Data Science', items: ['Data Analysis', 'EDA', 'Pandas / NumPy', 'Visualization'] },
+  { label: 'Tools', items: ['Tableau', 'Git / GitHub', 'VS Code', 'Render / PyCharm'] },
+  { label: 'Concepts', items: ['Full-Stack Web Developer', 'REST APIs', 'RBAC', 'Agile / OOP'] },
+];
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-  };
-
-  return (
-    <section className="skills-section" id="skills">
-      <div className="container">
-        <div className="sec-label">03 Capability</div>
-        
-        <motion.h2 
-          className="skills-headline"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-        >
-          The <em>full stack</em> of what I bring.
-        </motion.h2>
-        
-        <motion.div 
-          className="skills-grid"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-        >
-          <motion.div className="skill-col hover-target" variants={itemVariants}>
-            <div className="skill-col-label">Languages</div>
-            <div className="skill-items">
-              <div className="skill-item">Python 3</div>
-              <div className="skill-item">Java</div>
-              <div className="skill-item">JavaScript</div>
-              <div className="skill-item">SQL</div>
-            </div>
-          </motion.div>
-          
-          <motion.div className="skill-col hover-target" variants={itemVariants}>
-            <div className="skill-col-label">Web Development</div>
-            <div className="skill-items">
-              <div className="skill-item">React.js</div>
-              <div className="skill-item">Node.js</div>
-              <div className="skill-item">Spring Boot</div>
-              <div className="skill-item">HTML5 / CSS3</div>
-            </div>
-          </motion.div>
-          
-          <motion.div className="skill-col hover-target" variants={itemVariants}>
-            <div className="skill-col-label">Data Science</div>
-            <div className="skill-items">
-              <div className="skill-item">Data Analysis</div>
-              <div className="skill-item">EDA</div>
-              <div className="skill-item">Pandas / NumPy</div>
-              <div className="skill-item">Visualization</div>
-            </div>
-          </motion.div>
-          
-          <motion.div className="skill-col hover-target" variants={itemVariants}>
-            <div className="skill-col-label">Tools</div>
-            <div className="skill-items">
-              <div className="skill-item">Tableau</div>
-              <div className="skill-item">Git / GitHub</div>
-              <div className="skill-item">VS Code</div>
-              <div className="skill-item">Render / PyCharm</div>
-            </div>
-          </motion.div>
-          
-          <motion.div className="skill-col hover-target" variants={itemVariants}>
-            <div className="skill-col-label">Concepts</div>
-            <div className="skill-items">
-              <div className="skill-item">Full-Stack Web Developer</div>
-              <div className="skill-item">REST APIs</div>
-              <div className="skill-item">RBAC</div>
-              <div className="skill-item">Agile / OOP</div>
-            </div>
-          </motion.div>
-        </motion.div>
-      </div>
-    </section>
-  );
-};
+const Skills = () => (
+  <section className="section skills" id="skills">
+    <div className="wrap">
+      <SectionHead no="03" label="Capability" title={"THE FULL STACK\nOF WHAT I BRING."} />
+    </div>
+    <div className="skill-rows">
+      {categories.map((c, i) => (
+        <div className="skill-row" key={c.label} data-reveal>
+          <i className="row-rule" />
+          <span className="skill-cat px">{String(i + 1).padStart(2, '0')} {c.label}</span>
+          <Ticker items={c.items} reverse={i % 2 === 1} speed={26 + i * 4} className="ticker-md" />
+        </div>
+      ))}
+    </div>
+  </section>
+);
 
 export default Skills;

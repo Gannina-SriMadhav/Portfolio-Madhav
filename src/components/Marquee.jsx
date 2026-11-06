@@ -1,36 +1,11 @@
-import React from 'react';
+import { Ticker } from '../lib/fx';
 
-const Marquee = () => {
-  const items = [
-    { text: "Python", isAccent: true },
-    { text: "Data Analytics", isAccent: true },
-    { text: "Full-Stack Dev", isAccent: true },
-    { text: "Java", isAccent: true },
-    { text: "Node.js", isAccent: true },
-    { text: "Spring Boot", isAccent: true },
-    { text: "SQL", isAccent: true },
-    { text: "Machine Learning", isAccent: true },
-  ];
+const items = ['Python', 'Data Analytics', 'Full-Stack Dev', 'Java', 'Node.js', 'Spring Boot', 'SQL', 'Machine Learning'];
 
-  const renderItems = () => (
-    <>
-      {items.map((item, idx) => (
-        <React.Fragment key={idx}>
-          <span>{item.text}</span>
-          <span className="accent">✦</span>
-        </React.Fragment>
-      ))}
-    </>
-  );
-
-  return (
-    <div className="marquee-strip">
-      <div className="marquee-inner">
-        {renderItems()}
-        {renderItems()}
-      </div>
-    </div>
-  );
-};
+const Marquee = () => (
+  <div className="marquee-strip">
+    <Ticker items={items} speed={46} sep="✦" className="ticker-xl" />
+  </div>
+);
 
 export default Marquee;

@@ -1,21 +1,69 @@
-import React from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap';
 
-const Header = () => {
+const links = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Work' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'education', label: 'Education' },
+  { id: 'contact', label: 'Contact' },
+];
+
+const Header = ({ ready }) => {
+  const root = useRef(null);
+  const [open, setOpen] = useState(false);
+
+  useGSAP(() => {
+    // Red indicator follows the section currently in view.
+    // IntersectionObserver is immune to pin-spacer offsets that shift section positions.
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        const mine = root.current.querySelector(`[data-nav="${en.target.id}"]`);
+        if (en.isIntersecting) {
+          root.current.querySelectorAll('.hd-link').forEach((el) => el.classList.toggle('is-active', el === mine));
+        } else {
+          mine?.classList.remove('is-active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    links.forEach(({ id }) => { const s = document.getElementById(id); if (s) io.observe(s); });
+    ScrollTrigger.create({
+      start: 60, end: 'max',
+      onUpdate: (self) => root.current.classList.toggle('is-hidden', self.direction === 1 && self.scroll() > 600),
+    });
+    return () => io.disconnect();
+  }, { scope: root });
+
+  useGSAP(() => {
+    if (!ready) return;
+    gsap.from('.hd-in', { y: -24, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, delay: 0.6 });
+  }, { scope: root, dependencies: [ready] });
+
+  // Lock page scroll and allow Esc to close while the mobile menu is open.
+  useEffect(() => {
+    document.documentElement.classList.toggle('menu-open', open);
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => { window.removeEventListener('keydown', onKey); document.documentElement.classList.remove('menu-open'); };
+  }, [open]);
+
+  const go = () => setOpen(false);
+
   return (
-    <header>
-      <div className="nav-logo">Sri Madhav Gannina</div>
-      <nav>
-        <ul className="nav-links">
-          <li><a href="#experience">Work</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+    <header className={`hd${open ? ' is-open' : ''}`} ref={root}>
+      <a className="hd-logo hd-in" href="#hero" onClick={go}>SMG<i /></a>
+      <nav className="hd-nav" aria-label="Primary">
+        {links.map((l, i) => (
+          <a key={l.id} href={`#${l.id}`} data-nav={l.id} className="hd-link hd-in" onClick={go}>
+            <em>{String(i + 1).padStart(2, '0')}</em>{l.label}<b />
+          </a>
+        ))}
       </nav>
-      <div className="nav-avail">
-        <span className="avail-dot"></span>
-        Available for Opportunities
-      </div>
+      <div className="hd-avail hd-in"><span className="dot" />AVAILABLE FOR OPPORTUNITIES</div>
+      <button className="hd-burger hd-in" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span /><span />
+      </button>
     </header>
   );
 };

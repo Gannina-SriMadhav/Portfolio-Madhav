@@ -1,72 +1,69 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { gsap, useGSAP, MOTION } from '../lib/gsap';
+import { Magnetic, PixelArrow, SectionHead, Split } from '../lib/fx';
+
+const EMAIL = 'madhav.gannina21@gmail.com';
+
+/** Each character rolls to a red twin on hover. */
+const Roll = ({ text }) => (
+  <span className="roll" aria-label={text}>
+    {text.split('').map((c, i) => (
+      <span className="roll-c" key={i} style={{ '--i': i }} aria-hidden="true">
+        <span>{c}</span><span>{c}</span>
+      </span>
+    ))}
+  </span>
+);
 
 const Contact = () => {
+  const root = useRef(null);
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add(MOTION, () => {
+      gsap.fromTo('.contact-big .split-line:nth-child(2)', { xPercent: -6 }, {
+        xPercent: 6, ease: 'none',
+        scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom bottom', scrub: 0.8 },
+      });
+    });
+  }, { scope: root });
+
   return (
-    <section className="contact-section" id="contact">
-      <div className="container">
-        <div className="sec-label">08 Contact</div>
+    <section className="section contact" id="contact" ref={root}>
+      <div className="wrap">
+        <SectionHead no="08" label="Contact" />
 
-        <motion.h2
-          className="contact-big"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-        >
-          Let's<br />build <em>something</em><br />great.
-        </motion.h2>
+        <Split as="h2" className="contact-big" text={"LET'S\nBUILD SOMETHING\nGREAT."} />
 
-        <div className="contact-grid">
-          <motion.div
-            className="contact-block"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            <div className="contact-block-label">Email</div>
-            <a href="mailto:madhav.gannina21@gmail.com" className="contact-block-val hover-target">madhav.gannina21@gmail.com</a>
-          </motion.div>
-
-          <motion.div
-            className="contact-block"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <div className="contact-block-label">Phone</div>
-            <a href="tel:+918309969100" className="contact-block-val hover-target">+91 83099 69100</a>
-          </motion.div>
-
-          <motion.div
-            className="contact-block"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <div className="contact-block-label">LinkedIn</div>
-            <a href="https://www.linkedin.com/in/madhavgannina/" target="_blank" rel="noopener noreferrer" className="contact-block-val hover-target">linkedin.com/in/srimadh...</a>
-          </motion.div>
-
-          <motion.div
-            className="contact-block"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            <div className="contact-block-label">GitHub</div>
-            <a href="https://github.com/Gannina-SriMadhav" target="_blank" rel="noopener noreferrer" className="contact-block-val hover-target">github.com/srimad...</a>
-          </motion.div>
+        <div className="contact-cta" data-reveal>
+          <Magnetic strength={0.5}>
+            <a href={`mailto:${EMAIL}`} className="btn btn-solid btn-xl has-arrow" data-cursor="MAIL">
+              <span>Start a conversation</span><PixelArrow size={18} />
+            </a>
+          </Magnetic>
+          <p>Open to internships &amp; full-time roles.</p>
         </div>
 
-        <div className="footer-bar">
-          <div className="footer-copy">© 2026 Sri Madhav Gannina | Rajahmundry, Andhra Pradesh, India</div>
-          <div className="footer-copy" style={{ color: 'var(--orange)' }}>Open to internships & full-time roles</div>
+        <div className="contact-links">
+          <a className="clink has-arrow" href={`mailto:${EMAIL}`} data-reveal data-cursor="MAIL">
+            <i className="row-rule" />
+            <span className="px">EMAIL</span>
+            <span className="clink-val"><Roll text={EMAIL} /></span>
+            <PixelArrow size={22} />
+          </a>
+          <a className="clink has-arrow" href="https://www.linkedin.com/in/madhavgannina/" target="_blank" rel="noopener noreferrer" data-reveal data-cursor="OPEN">
+            <i className="row-rule" />
+            <span className="px">LINKEDIN</span>
+            <span className="clink-val"><Roll text="linkedin.com/in/madhavgannina" /></span>
+            <PixelArrow size={22} />
+          </a>
+          <i className="row-rule row-end" />
         </div>
+
+        <footer className="foot">
+          <span>© 2026 Sri Madhav Gannina | Rajahmundry, Andhra Pradesh, India</span>
+          <span className="red">Open to internships &amp; full-time roles</span>
+        </footer>
       </div>
     </section>
   );
