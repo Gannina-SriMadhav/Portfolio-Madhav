@@ -423,3 +423,14 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 .cp-toast p { font-size: .9rem; line-height: 1.45; color: #bdbdbd; }
 .cp-toast button { color: var(--dim); font-size: 1.3rem; line-height: 1; padding: 0 .2rem; }
 .cp-toast button:hover { color: #fff; }
+
+/* ── icon-only contact links ── */
+.icon-links { display: flex; gap: 1rem; margin-bottom: 3rem; }
+.icon-links-lg { margin-bottom: 0; }
+.icon-btn { position: relative; display: grid; place-items: center; width: 76px; height: 76px; border: 1px solid var(--line-2); color: var(--fg); overflow: hidden; z-index: 0; transition: color .35s, border-color .35s, transform .35s var(--expo); }
+.icon-links-lg .icon-btn { width: 96px; height: 96px; }
+.icon-btn::before { content: ''; position: absolute; inset: 0; background: var(--red); transform: translateY(101%); transition: transform .5s var(--expo); z-index: -1; }
+.icon-btn:hover { color: #fff; border-color: var(--red); }
+.icon-btn:hover::before { transform: translateY(0); }
+.cp-toast-act { display: inline-block; margin-top: .6rem; font-family: var(--pixel); font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: #fff; border-bottom: 1px solid var(--red); padding-bottom: .15rem; }
+.cp-toast-act:hover { color: var(--red); }

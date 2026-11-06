@@ -93,6 +93,14 @@ src/
 - **Accent colour:** change `--red` in `src/index.css` (the particle shader's ember colour is in `DotPortrait.jsx`).
 - **Animations:** add `data-reveal`, `data-line`, `data-count` or the `<Split />` component to any element to get the matching scroll animation.
 
+## Contact form (inbox delivery)
+
+The connect page (`#/contact`) sends name, email and reason straight to the owner's inbox without a server:
+
+1. **Web3Forms** is used when `VITE_WEB3FORMS_KEY` is set (recommended). Get a free access key at [web3forms.com](https://web3forms.com) by entering your email, then add it as an environment variable (`.env.local` locally, or Project → Settings → Environment Variables on Vercel) and redeploy.
+2. **FormSubmit** is the keyless fallback (the first submission triggers a one-time activation email).
+3. If both are unreachable, the visitor's text is kept and a "Send with my email app" link opens a pre-filled email instead.
+
 ## Performance & accessibility notes
 
 - Portrait particles are animated entirely in the vertex shader — no per-frame CPU work per particle.

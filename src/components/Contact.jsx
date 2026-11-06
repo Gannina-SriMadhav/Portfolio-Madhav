@@ -5,17 +5,6 @@ import { LinkedInIcon, MailIcon } from './Icons';
 
 const EMAIL = 'madhav.gannina21@gmail.com';
 
-/** Each character rolls to a red twin on hover. */
-const Roll = ({ text }) => (
-  <span className="roll" aria-label={text}>
-    {text.split('').map((c, i) => (
-      <span className="roll-c" key={i} style={{ '--i': i }} aria-hidden="true">
-        <span>{c}</span><span>{c}</span>
-      </span>
-    ))}
-  </span>
-);
-
 const Contact = () => {
   const root = useRef(null);
 
@@ -42,23 +31,14 @@ const Contact = () => {
               <span>Open the connect page</span><PixelArrow size={18} />
             </a>
           </Magnetic>
-          <p>A globe of places I can connect from — Vijayawada and beyond.</p>
-        </div>
-
-        <div className="contact-links">
-          <a className="clink has-arrow" href={`mailto:${EMAIL}`} data-reveal data-cursor="MAIL">
-            <i className="row-rule" />
-            <span className="clink-ico"><MailIcon size={30} /><span className="px">EMAIL</span></span>
-            <span className="clink-val"><Roll text={EMAIL} /></span>
-            <PixelArrow size={22} />
-          </a>
-          <a className="clink has-arrow" href="https://www.linkedin.com/in/madhavgannina/" target="_blank" rel="noopener noreferrer" data-reveal data-cursor="OPEN">
-            <i className="row-rule" />
-            <span className="clink-ico"><LinkedInIcon size={30} /><span className="px">LINKEDIN</span></span>
-            <span className="clink-val"><Roll text="linkedin.com/in/madhavgannina" /></span>
-            <PixelArrow size={22} />
-          </a>
-          <i className="row-rule row-end" />
+          <div className="icon-links icon-links-lg">
+            <Magnetic strength={0.4}>
+              <a className="icon-btn" href={`mailto:${EMAIL}`} aria-label="Email Madhav" data-cursor="MAIL"><MailIcon size={34} /></a>
+            </Magnetic>
+            <Magnetic strength={0.4}>
+              <a className="icon-btn" href="https://www.linkedin.com/in/madhavgannina/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" data-cursor="LINKEDIN"><LinkedInIcon size={34} /></a>
+            </Magnetic>
+          </div>
         </div>
 
         <footer className="foot">
