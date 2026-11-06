@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, MOTION } from '../lib/gsap';
 import { Magnetic, PixelArrow, SectionHead, Split } from '../lib/fx';
+import { LinkedInIcon, MailIcon } from './Icons';
 
 const EMAIL = 'madhav.gannina21@gmail.com';
 
@@ -37,23 +38,23 @@ const Contact = () => {
 
         <div className="contact-cta" data-reveal>
           <Magnetic strength={0.5}>
-            <a href={`mailto:${EMAIL}`} className="btn btn-solid btn-xl has-arrow" data-cursor="MAIL">
-              <span>Start a conversation</span><PixelArrow size={18} />
+            <a href="#/contact" className="btn btn-solid btn-xl has-arrow" data-cursor="CONNECT">
+              <span>Open the connect page</span><PixelArrow size={18} />
             </a>
           </Magnetic>
-          <p>Open to internships &amp; full-time roles.</p>
+          <p>A globe of places I can connect from — Vijayawada and beyond.</p>
         </div>
 
         <div className="contact-links">
           <a className="clink has-arrow" href={`mailto:${EMAIL}`} data-reveal data-cursor="MAIL">
             <i className="row-rule" />
-            <span className="px">EMAIL</span>
+            <span className="clink-ico"><MailIcon size={30} /><span className="px">EMAIL</span></span>
             <span className="clink-val"><Roll text={EMAIL} /></span>
             <PixelArrow size={22} />
           </a>
           <a className="clink has-arrow" href="https://www.linkedin.com/in/madhavgannina/" target="_blank" rel="noopener noreferrer" data-reveal data-cursor="OPEN">
             <i className="row-rule" />
-            <span className="px">LINKEDIN</span>
+            <span className="clink-ico"><LinkedInIcon size={30} /><span className="px">LINKEDIN</span></span>
             <span className="clink-val"><Roll text="linkedin.com/in/madhavgannina" /></span>
             <PixelArrow size={22} />
           </a>

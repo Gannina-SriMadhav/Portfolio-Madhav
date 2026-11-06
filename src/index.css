@@ -346,3 +346,80 @@ button { font: inherit; color: inherit; background: none; border: 0; }
   .pv-bars span, .pv-card, .pv-role, .pv-donut { transform: none; opacity: 1; }
   .pv-ecg path, .pv-line { stroke-dashoffset: 0; }
 }
+
+/* ══════════════ M-LOGO + CURSOR ══════════════ */
+.logo { display: block; }
+.logo-fg { fill: #ececec; }
+.logo-red { fill: var(--red); animation: logoBlink 1.4s steps(2) infinite; }
+@keyframes logoBlink { 50% { opacity: .25; } }
+.cursor-logo { position: fixed; top: 0; left: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; will-change: transform; }
+.cursor-logo-tilt { width: 100%; height: 100%; will-change: transform; }
+.cursor-m { width: 100%; height: 100%; filter: drop-shadow(0 0 6px rgba(225,6,0,.55)); animation: floaty 2.6s ease-in-out infinite; }
+@keyframes floaty { 50% { transform: translateY(-2px) scale(1.06); } }
+
+.hd-logo { display: inline-flex; align-items: center; gap: .65rem; }
+.hd-m { width: 24px; height: 24px; transition: transform .4s steps(3); }
+.hd-logo:hover .hd-m { transform: rotate(-8deg) scale(1.12); }
+.hd-logo span { font-family: var(--display); font-size: 1.15rem; letter-spacing: .08em; }
+.hd-social { display: flex; gap: .6rem; }
+.hd-social a { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line-2); color: var(--dim); transition: color .3s, border-color .3s, background .3s; }
+.hd-social a:hover { color: #fff; border-color: var(--red); background: var(--red); }
+.icon { display: block; }
+.clink-ico { display: grid; gap: .6rem; justify-items: start; color: var(--fg); transition: color .3s; }
+.clink:hover .clink-ico { color: var(--red); }
+
+/* ══════════════ CONNECT PAGE ══════════════ */
+.cp { position: relative; z-index: 2; min-height: 100vh; padding: 0 var(--pad) 8vh; max-width: 1700px; margin: 0 auto; }
+.cp-hd { display: flex; justify-content: space-between; align-items: center; padding: 1.6rem 0; border-bottom: 1px solid var(--line); margin-bottom: 6vh; }
+.cp-back { display: inline-flex; align-items: center; gap: .8rem; }
+.cp-logo { width: 26px; height: 26px; }
+.cp-back:hover .px { color: var(--red); }
+.cp-status { display: inline-flex; align-items: center; gap: .6rem; }
+.cp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 4vw; align-items: start; }
+.cp-title { font-family: var(--display); font-weight: 400; font-size: clamp(4rem, 10.5vw, 11.5rem); line-height: .9; text-transform: uppercase; margin: 2.4rem 0 2rem; }
+.cp-title .split-char { background: var(--silver); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cp-lead { color: #a9a9a9; max-width: 34rem; margin-bottom: 3rem; }
+.cp-links { border-bottom: 1px solid var(--line); margin-bottom: 3rem; }
+.cp-link { display: grid; grid-template-columns: auto 1fr auto; gap: 1.4rem; align-items: center; padding: 1.6rem 0; border-top: 1px solid var(--line); transition: padding .5s var(--expo), color .3s; }
+.cp-link:hover { padding-left: 1rem; color: var(--red); }
+.cp-link-name { display: grid; gap: .2rem; font-size: clamp(1rem, 1.6vw, 1.35rem); word-break: break-all; }
+.cp-link-name b { font-family: var(--pixel); font-size: .62rem; font-weight: 400; letter-spacing: .1em; color: var(--dim); text-transform: uppercase; }
+.cp-form { display: grid; gap: 1.6rem; max-width: 34rem; }
+.cp-form label { display: grid; gap: .5rem; }
+.cp-form input, .cp-form textarea { background: transparent; border: 0; border-bottom: 1px solid var(--line-2); color: var(--fg); font: inherit; padding: .7rem 0; outline: none; resize: none; transition: border-color .3s; }
+.cp-form input:focus, .cp-form textarea:focus { border-color: var(--red); }
+.cp-form ::placeholder { color: #555; }
+.cp-form .btn { cursor: inherit; justify-self: start; }
+.cp-right { position: sticky; top: 1.5rem; }
+.cp-globe-wrap { position: relative; }
+.globe { width: 100%; aspect-ratio: 1; display: block; touch-action: pan-y; }
+.cp-hud { position: absolute; left: 0; bottom: 4%; display: grid; gap: .3rem; }
+.cp-hud b { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 3.4vw, 3rem); line-height: 1; }
+.cp-cities { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; margin-top: 1rem; }
+.cp-city { display: grid; grid-template-columns: 1fr auto auto; gap: .9rem; align-items: baseline; width: 100%; text-align: left; padding: .7rem 0; border-bottom: 1px solid var(--line); color: var(--dim); transition: color .3s, padding .4s var(--expo); }
+.cp-city:hover { color: #fff; padding-left: .5rem; }
+.cp-city.is-active { color: #fff; border-bottom-color: var(--red); }
+.cp-city.is-active .cp-city-tag { color: var(--red); }
+.cp-city-name { font-size: .95rem; font-weight: 500; }
+.cp-city-tag { font-size: .5rem; }
+.cp-city-time { font-family: var(--pixel); font-size: .7rem; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  .hd-social { display: none; }
+  .cp-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .cp-right { position: static; order: -1; }
+  .cp-cities { grid-template-columns: 1fr; }
+  .cp-hd { margin-bottom: 3vh; }
+}
+@media (prefers-reduced-motion: reduce) { .cursor-m, .logo-red { animation: none; } }
+
+/* ── form feedback ── */
+.cp-form .btn:disabled { opacity: .6; pointer-events: none; }
+.cp-toast { position: fixed; z-index: 9500; right: clamp(1rem, 3vw, 2.5rem); bottom: clamp(1rem, 3vw, 2.5rem); max-width: min(26rem, calc(100vw - 2rem)); display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: start; padding: 1.1rem 1.2rem; background: #0b0b0b; border: 1px solid var(--line-2); border-left: 3px solid var(--red); box-shadow: 0 30px 80px rgba(0,0,0,.7); }
+.cp-toast-ok { border-left-color: #35d07f; }
+.cp-toast-ico { display: grid; place-items: center; width: 28px; height: 28px; font-family: var(--pixel); font-size: .9rem; background: var(--red); color: #fff; }
+.cp-toast-ok .cp-toast-ico { background: #35d07f; color: #04140b; }
+.cp-toast b { display: block; color: #fff; margin-bottom: .25rem; }
+.cp-toast p { font-size: .9rem; line-height: 1.45; color: #bdbdbd; }
+.cp-toast button { color: var(--dim); font-size: 1.3rem; line-height: 1; padding: 0 .2rem; }
+.cp-toast button:hover { color: #fff; }

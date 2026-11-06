@@ -93,7 +93,7 @@ const Hero = ({ ready }) => {
         </div>
         <div className="hero-actions hero-fade">
           <Magnetic>
-            <a href="#contact" className="btn btn-solid has-arrow" data-cursor="TALK">
+            <a href="#/contact" className="btn btn-solid has-arrow" data-cursor="TALK">
               <span>Let's Talk</span><PixelArrow />
             </a>
           </Magnetic>

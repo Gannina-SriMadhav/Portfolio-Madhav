@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap';
+import Logo from './Logo';
+import { LinkedInIcon, MailIcon } from './Icons';
 
 const links = [
   { id: 'about', label: 'About' },
@@ -7,7 +9,7 @@ const links = [
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'education', label: 'Education' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'contact', label: 'Contact', href: '#/contact' },
 ];
 
 const Header = ({ ready }) => {
@@ -52,14 +54,18 @@ const Header = ({ ready }) => {
 
   return (
     <header className={`hd${open ? ' is-open' : ''}`} ref={root}>
-      <a className="hd-logo hd-in" href="#hero" onClick={go}>SMG<i /></a>
+      <a className="hd-logo hd-in" href="#hero" onClick={go} aria-label="Sri Madhav Gannina — home"><Logo className="hd-m" /><span>MADHAV</span></a>
       <nav className="hd-nav" aria-label="Primary">
         {links.map((l, i) => (
-          <a key={l.id} href={`#${l.id}`} data-nav={l.id} className="hd-link hd-in" onClick={go}>
+          <a key={l.id} href={l.href || `#${l.id}`} data-nav={l.id} className="hd-link hd-in" onClick={go}>
             <em>{String(i + 1).padStart(2, '0')}</em>{l.label}<b />
           </a>
         ))}
       </nav>
+      <div className="hd-social hd-in">
+        <a href="https://www.linkedin.com/in/madhavgannina/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-cursor="IN"><LinkedInIcon size={16} /></a>
+        <a href="mailto:madhav.gannina21@gmail.com" aria-label="Email" data-cursor="MAIL"><MailIcon size={16} /></a>
+      </div>
       <div className="hd-avail hd-in"><span className="dot" />AVAILABLE FOR OPPORTUNITIES</div>
       <button className="hd-burger hd-in" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span /><span />
