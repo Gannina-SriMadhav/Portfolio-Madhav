@@ -89,7 +89,7 @@ const AdminGate = ({ children }) => {
         <Lock />
         <p className="px adm-kicker">RESTRICTED / ADMIN</p>
         <h1 className="adm-title">Enter<br />code</h1>
-        <p className="adm-note">Enter the 4-digit admin code to open MediaBridge.</p>
+        <p className="adm-note">Enter the 4-digit admin code to continue.</p>
         <label className="adm-field" onClick={() => inputRef.current?.focus()}>
           <span className="px">4-digit code</span>
           <div className="adm-pin" aria-hidden="true">

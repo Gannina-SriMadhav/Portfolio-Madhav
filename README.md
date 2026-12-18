@@ -128,6 +128,17 @@ Credentials are served by `api/turn.js` to logged-in admins only. Relayed transf
 
 Locally, copy `.env.example` to `.env.local` — `npm run dev` serves the same `/api` functions.
 
+## Admin area — PDF Tool
+
+After unlocking, the admin chooses **MediaBridge** or **PDF Tool** (`#/admin/pdf`). All PDF work happens in the browser;
+files are never uploaded. Merge, split, organize, compress, repair, OCR, convert to and from PDF, rotate, number,
+watermark, crop, edit, forms, unlock, protect, sign, redact, compare, summarize, translate and Markdown export.
+
+Limits: Office conversions keep text and pictures, not exact layout; compression above "Less" turns pages into images;
+PDF/A is not offered; translation needs desktop Chrome or Edge; OCR downloads its language data on first use.
+Code lives in `src/admin/pdftool/`.
+
+
 ## Contact form (inbox delivery)
 
 The connect page (`#/contact`) sends name, email and reason straight to the owner's inbox without a server:
