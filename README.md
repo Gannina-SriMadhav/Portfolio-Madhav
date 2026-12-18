@@ -104,6 +104,9 @@ device-to-device file transfer (photos, videos, folders) over WebRTC. Files neve
 - **Signaling without a server:** Vercel cannot host a Socket.IO server, so devices find each other through the free
   PeerJS broker. The device that creates a session acts as the room host (up to 4 devices, 35-minute sessions); see
   `src/admin/mediabridge/services/peerSignaling.ts`.
+- **Received files:** nothing downloads automatically. Files wait in a "Received files" list with previews, where you
+  select what to save one by one or as a single ZIP. They are held in the browser until saved, so leaving or reloading
+  the page discards unsaved ones (you are warned first).
 - **Code splitting:** the whole admin area is a lazy chunk, so normal visitors never download it.
 - **Invite links:** the QR / link looks like `https://your-site/?join=CODE#/admin`; the second device logs in with the
   same password and joins automatically.

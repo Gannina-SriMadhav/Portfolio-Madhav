@@ -36,7 +36,20 @@ export interface HistoryItem {
   date: string;
 }
 
+export interface ReceivedFile {
+  id: string;
+  name: string;
+  size: number;
+  type: string;
+  blob: Blob;
+  url: string;
+  saved: boolean;
+}
+
 interface ConnectionContextType {
+  received: ReceivedFile[];
+  markSaved: (ids: string[]) => void;
+  removeReceived: (ids: string[]) => void;
   socket: PeerSignaling | null;
   connected: boolean;
   sessionId: string;
@@ -83,6 +96,19 @@ export const ConnectionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const candidateQueues = useRef<Map<string, RTCIceCandidateInit[]>>(new Map());
 
   // Refs for current transfers
+  // Received files are kept here (not auto-downloaded) until the user saves or removes them.
+  // They survive a peer leaving or the session ending; only leaving the admin page or reloading drops them.
+  const [received, setReceived] = useState<ReceivedFile[]>([]);
+  const receivedRef = useRef<ReceivedFile[]>([]);
+  receivedRef.current = received;
+  useEffect(() => () => receivedRef.current.forEach((f) => URL.revokeObjectURL(f.url)), []);
+  const markSaved = (ids: string[]) =>
+    setReceived((prev) => prev.map((f) => (ids.includes(f.id) ? { ...f, saved: true } : f)));
+  const removeReceived = (ids: string[]) => {
+    receivedRef.current.forEach((f) => ids.includes(f.id) && URL.revokeObjectURL(f.url));
+    setReceived((prev) => prev.filter((f) => !ids.includes(f.id)));
+  };
+
   const activeSendingRef = useRef<string | null>(null);
   const activeReceivingRef = useRef<Map<string, {
     fileId: string;
@@ -393,15 +419,10 @@ export const ConnectionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
             if (job) {
               const fileBlob = new Blob(job.chunks, { type: job.mimeType });
               
-              // Trigger browser download
-              const downloadUrl = URL.createObjectURL(fileBlob);
-              const link = document.createElement('a');
-              link.href = downloadUrl;
-              link.download = job.name;
-              document.body.appendChild(link);
-              link.click();
-              document.body.removeChild(link);
-              URL.revokeObjectURL(downloadUrl);
+              setReceived((prev) => [
+                ...prev,
+                { id: msg.fileId, name: job.name, size: job.size, type: fileBlob.type, blob: fileBlob, url: URL.createObjectURL(fileBlob), saved: false },
+              ]);
 
               setTransfers((prev) =>
                 prev.map((t) =>
@@ -713,6 +734,9 @@ export const ConnectionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   return (
     <ConnectionContext.Provider
       value={{
+        received,
+        markSaved,
+        removeReceived,
         socket,
         connected,
         sessionId,
