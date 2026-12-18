@@ -147,6 +147,8 @@ export class PeerSignaling {
     });
 
     peer.on('connection', (conn) => this.onJoinerConnection(conn));
+    // Phones drop the broker socket when backgrounded; reconnect so new devices can still join.
+    peer.on('disconnected', () => { if (!this.closing && !peer.destroyed) peer.reconnect(); });
 
     peer.on('error', (err: any) => {
       if (err?.type === 'unavailable-id' && attempt < 5) {

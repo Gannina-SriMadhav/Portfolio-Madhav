@@ -237,6 +237,12 @@ export const ConnectionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         }
 
         if (signalData.type === 'offer') {
+          if (pc.remoteDescription || pc.signalingState !== 'stable') {
+            // Both sides re-offered at once: the lower id keeps its own offer.
+            if (pc.signalingState === 'have-local-offer' && s.id < senderSocketId) return;
+            closePeerConnection(senderSocketId);
+            pc = createPeerConnection(senderSocketId, s);
+          }
           await pc.setRemoteDescription(new RTCSessionDescription(signalData.offer));
           const answer = await pc.createAnswer();
           await pc.setLocalDescription(answer);
@@ -347,7 +353,8 @@ export const ConnectionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
     pc.onconnectionstatechange = () => {
       console.log(`Connection state with ${peerId}: ${pc.connectionState}`);
-      if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed') {
+      // 'disconnected' is usually temporary (app switch, file picker, network change) and recovers on its own.
+      if ((pc.connectionState === 'failed' || pc.connectionState === 'closed') && pcMap.current.get(peerId) === pc) {
         closePeerConnection(peerId);
       }
     };
@@ -372,7 +379,7 @@ export const ConnectionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
     dc.onclose = () => {
       console.log('Data channel closed with peer:', peerSocketId);
-      dcMap.current.delete(peerSocketId);
+      if (dcMap.current.get(peerSocketId) === dc) dcMap.current.delete(peerSocketId);
     };
 
     dc.onmessage = async (event) => {
@@ -583,6 +590,24 @@ export const ConnectionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     startSendingFile(nextToSend);
   }, [transfers]);
 
+  /** Returns an open data channel to the peer, waiting for it or rebuilding the connection if it dropped. */
+  const ensureChannel = async (peerId: string): Promise<RTCDataChannel | null> => {
+    const waitOpen = async (ms: number) => {
+      for (let waited = 0; waited <= ms; waited += 200) {
+        const channel = dcMap.current.get(peerId);
+        if (channel?.readyState === 'open') return channel;
+        await new Promise((r) => setTimeout(r, 200));
+      }
+      return null;
+    };
+    const state = pcMap.current.get(peerId)?.connectionState;
+    const open = await waitOpen(state === 'new' || state === 'connecting' ? 10000 : 0);
+    if (open || !socket) return open;
+    closePeerConnection(peerId);
+    await initiateWebRTCPeer(peerId, socket);
+    return waitOpen(20000);
+  };
+
   const startSendingFile = async (item: TransferItem) => {
     if (!item.file) return;
     activeSendingRef.current = item.id;
@@ -592,9 +617,10 @@ export const ConnectionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       prev.map((t) => (t.id === item.id ? { ...t, status: 'transferring', speed: 'Connecting...' } : t))
     );
 
-    const dc = dcMap.current.get(item.peerSocketId);
-    if (!dc || dc.readyState !== 'open') {
+    const dc = await ensureChannel(item.peerSocketId);
+    if (!dc) {
       console.error('Data channel not open with:', item.peerSocketId);
+      setError(`Couldn't connect to ${item.peerName}. Keep this page open on both devices and send again.`);
       setTransfers((prev) =>
         prev.map((t) => (t.id === item.id ? { ...t, status: 'failed', speed: 'Closed Connection', eta: '--' } : t))
       );
@@ -635,11 +661,14 @@ export const ConnectionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         // Robust Flow Control: monitor bufferedAmount
         if (dc.bufferedAmount > MAX_BUFFERED_AMOUNT) {
           dc.bufferedAmountLowThreshold = BUFFER_THRESHOLD;
-          await new Promise<void>((resolve) => {
-            dc.onbufferedamountlow = () => {
+          await new Promise<void>((resolve, reject) => {
+            const stop = () => {
               dc.onbufferedamountlow = null;
-              resolve();
+              dc.removeEventListener('close', onClose);
             };
+            const onClose = () => { stop(); reject(new Error('channel closed')); };
+            dc.addEventListener('close', onClose);
+            dc.onbufferedamountlow = () => { stop(); resolve(); };
           });
         }
 
@@ -692,6 +721,7 @@ export const ConnectionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
     } catch (err) {
       console.error('Error during send transfer:', err);
+      setError(`Sending "${item.name}" was interrupted (${err instanceof Error ? err.message : 'unknown error'}). Send it again.`);
       setTransfers((prev) =>
         prev.map((t) => (t.id === item.id ? { ...t, status: 'failed', speed: 'Transfer Error', eta: '--' } : t))
       );
