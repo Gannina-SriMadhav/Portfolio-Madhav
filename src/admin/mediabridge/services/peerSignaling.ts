@@ -1,5 +1,6 @@
 import Peer from 'peerjs';
 import type { DataConnection } from 'peerjs';
+import { hasRelay, loadIce, rtcConfig } from './ice';
 
 /**
  * Serverless signaling for MediaBridge.
@@ -126,11 +127,13 @@ export class PeerSignaling {
 
   /* host side */
 
-  private createSession(details: DeviceDetails, attempt = 0) {
+  private async createSession(details: DeviceDetails, attempt = 0) {
     this.isHost = true;
     this.closing = false;
+    await loadIce();
+    if (this.closing) return;
     this.sessionId = makeCode();
-    const peer = new Peer(PREFIX + this.sessionId);
+    const peer = new Peer(PREFIX + this.sessionId, { config: rtcConfig });
     this.peer = peer;
 
     peer.on('open', (pid) => {
@@ -203,11 +206,13 @@ export class PeerSignaling {
 
   /* joiner side */
 
-  private joinSession(code: string, details: DeviceDetails) {
+  private async joinSession(code: string, details: DeviceDetails) {
     this.isHost = false;
     this.closing = false;
     this.sessionId = (code || '').trim().toUpperCase();
-    const peer = new Peer();
+    await loadIce();
+    if (this.closing) return;
+    const peer = new Peer({ config: rtcConfig });
     this.peer = peer;
 
     const fail = (message: string) => {
@@ -219,7 +224,15 @@ export class PeerSignaling {
       this.id = pid;
       const conn = peer.connect(PREFIX + this.sessionId, { metadata: details, reliable: true });
       this.conns.set('host', conn);
-      this.joinTimer = setTimeout(() => fail('Session not found or has expired.'), 12000);
+      this.joinTimer = setTimeout(
+        () =>
+          fail(
+            hasRelay
+              ? 'Could not reach the host. Keep the host screen open and try again.'
+              : 'Could not connect across networks: no relay server is set up. Try the same Wi-Fi.',
+          ),
+        25000,
+      );
 
       conn.on('data', (msg: any) => this.onHostMessage(msg));
       conn.on('close', () => {

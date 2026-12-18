@@ -115,6 +115,14 @@ Set these in Vercel → Project → Settings → Environment Variables (see `.en
 | `ADMIN_PASSWORD` | the 4-digit code you enter on the Admin page (**required**) |
 | `ADMIN_SECRET` | any long random string used to sign login tokens (recommended) |
 
+### Connecting devices on different networks (TURN relay)
+
+On the same Wi-Fi devices connect directly. Far apart (mobile data, another city), carriers usually block the direct
+path, so a TURN relay is required, both for joining and for the transfer. Get a free key at
+[metered.ca](https://dashboard.metered.ca/signup?tool=turnserver) (20 GB/month) and add `METERED_DOMAIN` and
+`METERED_API_KEY` in Vercel, then redeploy. Cloudflare TURN or any other TURN server also works (see `.env.example`).
+Credentials are served by `api/turn.js` to logged-in admins only. Relayed transfers count against the free quota.
+
 Locally, copy `.env.example` to `.env.local` — `npm run dev` serves the same `/api` functions.
 
 ## Contact form (inbox delivery)

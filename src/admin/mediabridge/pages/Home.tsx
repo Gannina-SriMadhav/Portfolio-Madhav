@@ -117,20 +117,23 @@ export const Home: React.FC = () => {
               </h3>
 
               <form onSubmit={handleManualSubmit} className="space-y-4">
-                <div className="flex gap-2">
+                <div className="flex flex-col gap-3">
                   <input
                     type="text"
                     maxLength={6}
                     value={joinCodeInput}
                     onChange={(e) => setJoinCodeInput(e.target.value.toUpperCase())}
-                    placeholder="E.G. MB-A9X2"
-                    className="flex-1 bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-center font-mono font-bold text-xl text-brand-300 placeholder:text-slate-700 uppercase tracking-widest outline-none focus:border-brand-500"
+                    placeholder="6-LETTER CODE"
+                    autoCapitalize="characters"
+                    autoComplete="off"
+                    className="w-full min-w-0 bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-center font-mono font-bold text-xl text-brand-300 placeholder:text-slate-700 uppercase tracking-widest outline-none focus:border-brand-500"
                   />
                   <button
                     type="submit"
-                    className="py-3 px-5 gradient-btn rounded-xl text-sm font-semibold"
+                    disabled={joinCodeInput.trim().length !== 6}
+                    className="w-full py-4 px-5 gradient-btn rounded-xl text-base font-semibold disabled:opacity-50"
                   >
-                    Connect
+                    Join session
                   </button>
                 </div>
               </form>

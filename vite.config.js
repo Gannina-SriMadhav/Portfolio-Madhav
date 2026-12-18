@@ -8,7 +8,7 @@ function devApi(env) {
     configureServer(server) {
       Object.assign(process.env, env)
       server.middlewares.use(async (req, res, next) => {
-        const match = req.url && req.url.match(/^\/api\/(admin-login|admin-verify)(\?|$)/)
+        const match = req.url && req.url.match(/^\/api\/(admin-login|admin-verify|turn)(\?|$)/)
         if (!match) return next()
         let raw = ''
         for await (const chunk of req) raw += chunk

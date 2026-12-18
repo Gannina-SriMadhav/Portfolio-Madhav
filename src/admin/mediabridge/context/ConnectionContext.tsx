@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { createSignalingClient } from '../services/peerSignaling';
+import { rtcConfig } from '../services/ice';
 import type { PeerSignaling } from '../services/peerSignaling';
 import { getDeviceInfo, calculateMetrics, formatBytes } from '../utils/helpers';
 import type { DeviceInfo } from '../utils/helpers';
@@ -61,14 +62,6 @@ const ConnectionContext = createContext<ConnectionContextType | undefined>(undef
 const CHUNK_SIZE = 64 * 1024; // 64 KB
 const BUFFER_THRESHOLD = 512 * 1024; // 512 KB threshold to pause sending
 const MAX_BUFFERED_AMOUNT = 1024 * 1024; // 1 MB limit to wait for bufferedamountlow
-
-const peerConnectionConfig = {
-  iceServers: [
-    { urls: 'stun:stun.l.google.com:19302' },
-    { urls: 'stun:stun1.l.google.com:19302' },
-    { urls: 'stun:stun2.l.google.com:19302' },
-  ],
-};
 
 export const ConnectionProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [socket, setSocket] = useState<PeerSignaling | null>(null);
@@ -314,7 +307,7 @@ export const ConnectionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
   // Setup PeerConnection listeners
   const createPeerConnection = (peerId: string, activeSocket: PeerSignaling): RTCPeerConnection => {
-    const pc = new RTCPeerConnection(peerConnectionConfig);
+    const pc = new RTCPeerConnection(rtcConfig);
     pcMap.current.set(peerId, pc);
 
     pc.onicecandidate = (event) => {
