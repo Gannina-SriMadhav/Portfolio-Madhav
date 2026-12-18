@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { ScrollTrigger } from './lib/gsap';
 import Animations from './components/Animations';
 import Cursor from './components/Cursor';
@@ -17,8 +17,15 @@ import Activities from './components/Activities';
 import Contact from './components/Contact';
 import ContactPage from './components/ContactPage';
 
-/** Tiny hash router: `#/contact` is the connect page, everything else is the one-page portfolio. */
-const routeFromHash = () => (window.location.hash.startsWith('#/contact') ? 'contact' : 'home');
+// The admin area (MediaBridge + its dependencies) is split into its own chunk and only loaded on demand.
+const AdminPage = lazy(() => import('./admin/AdminPage'));
+
+/** Tiny hash router: `#/contact` = connect page, `#/admin` (or a MediaBridge `?join=` link) = admin area, else the portfolio. */
+const routeFromHash = () => {
+  const { hash, search } = window.location;
+  if (hash.startsWith('#/admin') || (new URLSearchParams(search).has('join') && !hash.startsWith('#/contact'))) return 'admin';
+  return hash.startsWith('#/contact') ? 'contact' : 'home';
+};
 
 function App() {
   const [route, setRoute] = useState(routeFromHash);
@@ -45,7 +52,11 @@ function App() {
       <Particles />
       <div className="grain" aria-hidden="true" />
       <Cursor />
-      {route === 'contact' ? (
+      {route === 'admin' ? (
+        <Suspense fallback={<div className="adm-center"><p className="px">Loading…</p></div>}>
+          <AdminPage />
+        </Suspense>
+      ) : route === 'contact' ? (
         <ContactPage />
       ) : (
         <>

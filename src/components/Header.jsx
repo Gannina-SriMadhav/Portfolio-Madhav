@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap';
 import Logo from './Logo';
-import { LinkedInIcon, MailIcon } from './Icons';
+import { LinkedInIcon, LockIcon, MailIcon } from './Icons';
 
 const links = [
   { id: 'about', label: 'About' },
@@ -61,10 +61,12 @@ const Header = ({ ready }) => {
             <em>{String(i + 1).padStart(2, '0')}</em>{l.label}<b />
           </a>
         ))}
+        <a href="#/admin" className="hd-link hd-in hd-link-admin" onClick={go}><em>AD</em>Admin<b /></a>
       </nav>
       <div className="hd-social hd-in">
         <a href="https://www.linkedin.com/in/madhavgannina/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-cursor="IN"><LinkedInIcon size={16} /></a>
         <a href="mailto:madhav.gannina21@gmail.com" aria-label="Email" data-cursor="MAIL"><MailIcon size={16} /></a>
+        <a href="#/admin" className="hd-admin" aria-label="Admin" data-cursor="ADMIN"><LockIcon size={16} /><span className="px">Admin</span></a>
       </div>
       <div className="hd-avail hd-in"><span className="dot" />AVAILABLE FOR OPPORTUNITIES</div>
       <button className="hd-burger hd-in" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>

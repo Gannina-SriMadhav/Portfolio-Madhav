@@ -93,6 +93,30 @@ src/
 - **Accent colour:** change `--red` in `src/index.css` (the particle shader's ember colour is in `DotPortrait.jsx`).
 - **Animations:** add `data-reveal`, `data-line`, `data-count` or the `<Split />` component to any element to get the matching scroll animation.
 
+## Admin area — MediaBridge (password protected)
+
+The **Admin** button in the header opens `#/admin`, a code-locked area that contains **MediaBridge**: QR-paired,
+device-to-device file transfer (photos, videos, folders) over WebRTC. Files never touch a server.
+
+- **Lock:** a 4-digit code (entered on a PIN pad) is checked on the server by the Vercel functions in `api/` (`admin-login`, `admin-verify`).
+  It lives only in environment variables, never in the site code; wrong guesses are slowed and rate-limited, and a
+  successful login returns a signed token valid for 12 hours (kept in `sessionStorage`).
+- **Signaling without a server:** Vercel cannot host a Socket.IO server, so devices find each other through the free
+  PeerJS broker. The device that creates a session acts as the room host (up to 4 devices, 35-minute sessions); see
+  `src/admin/mediabridge/services/peerSignaling.ts`.
+- **Code splitting:** the whole admin area is a lazy chunk, so normal visitors never download it.
+- **Invite links:** the QR / link looks like `https://your-site/?join=CODE#/admin`; the second device logs in with the
+  same password and joins automatically.
+
+Set these in Vercel → Project → Settings → Environment Variables (see `.env.example`), then redeploy:
+
+| Variable | Purpose |
+|----------|---------|
+| `ADMIN_PASSWORD` | the 4-digit code you enter on the Admin page (**required**) |
+| `ADMIN_SECRET` | any long random string used to sign login tokens (recommended) |
+
+Locally, copy `.env.example` to `.env.local` — `npm run dev` serves the same `/api` functions.
+
 ## Contact form (inbox delivery)
 
 The connect page (`#/contact`) sends name, email and reason straight to the owner's inbox without a server:

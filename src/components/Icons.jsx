@@ -11,3 +11,11 @@ export const MailIcon = ({ size = 22 }) => (
     <path d="m3.5 6 8.5 7 8.5-7" />
   </svg>
 );
+
+export const LockIcon = ({ size = 18 }) => (
+  <svg className="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" aria-hidden="true">
+    <rect x="4" y="10.5" width="16" height="10" />
+    <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
+    <path d="M12 14.5v2.5" />
+  </svg>
+);
