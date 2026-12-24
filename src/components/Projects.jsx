@@ -11,12 +11,14 @@ const Chrome = ({ title, children }) => (
   </div>
 );
 
-const DashboardArt = () => (
-  <Chrome title="healthcare-analytics.twbx">
-    <div className="pv-dash">
-      <aside>{[78, 52, 66, 40].map((w, i) => <span key={i} style={{ '--w': `${w}%` }} />)}</aside>
-      <div className="pv-bars">{[38, 62, 48, 80, 58, 92, 70, 54].map((h, i) => <span key={i} style={{ '--h': `${h}%`, '--i': i }} />)}</div>
-      <div className="pv-donut" />
+const ReviewArt = () => (
+  <Chrome title="fake-review-detector.app">
+    <div className="pv-review">
+      {[['Works well, lid is a bit stiff', 'GENUINE', 91], ['Best product ever!!! Buy now', 'FAKE', 87], ['Battery lasts about two days', 'GENUINE', 78]].map(([text, label, score], i) => (
+        <div className={`pv-rev ${label === 'FAKE' ? 'is-fake' : ''}`} key={text} style={{ '--i': i, '--w': `${score}%` }}>
+          <span>{text}</span><b>{label}</b><i />
+        </div>
+      ))}
     </div>
   </Chrome>
 );
@@ -45,16 +47,18 @@ const AnalyticsArt = () => (
   </Chrome>
 );
 
-const ART = { dashboard: DashboardArt, medical: MedicalArt, analytics: AnalyticsArt };
+const ART = { review: ReviewArt, medical: MedicalArt, analytics: AnalyticsArt };
 
-/* ── Content (unchanged) ─────────────────────────────────────────────────── */
+/* ── Content ─────────────────────────────────────────────────── */
 
 const projects = [
   {
-    num: '01', art: 'dashboard',
-    name: 'Interactive Data Analytics Dashboard',
-    desc: 'Multi-view Tableau dashboard with dynamic filters, charts, and graphs enabling exploratory trend analysis across complex datasets. Delivered actionable business insights supporting non-technical stakeholders.',
-    tags: ['Tableau', 'BI', 'Jan–May 2025'],
+    num: '01', art: 'review',
+    name: 'Fake Review Detection System',
+    desc: 'NLP web app that flags fake e-commerce reviews with a confidence score and word-level explanations. Five models compared on 40K+ reviews; the Linear SVM scored best with 0.958 F1 on a held-out test set.',
+    tags: ['Python', 'FastAPI', 'Oct 2026'],
+    liveLink: 'https://fake-review-detection-system-brown.vercel.app/',
+    githubLink: 'https://github.com/Gannina-SriMadhav/Fake-Review-Detection-System',
   },
   {
     num: '02', art: 'medical',
