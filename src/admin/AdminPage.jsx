@@ -20,6 +20,27 @@ const readRoute = () => {
   return { app, tool };
 };
 
+/** Newest first. The first entry is what the download card gives. */
+const GARUDA_RELEASES = [
+  {
+    version: '0.2',
+    date: '25 Dec 2026',
+    changes: [
+      'Spring Boot backends without a Maven wrapper (common with Spring Tool Suite) now start.',
+      'Spring Boot projects that use a Gradle wrapper are detected.',
+      'Add folder looks one level deeper for frontend and backend folders.',
+      'Java is found in more places, with a clear message when no JDK is installed.',
+      'Updating keeps your project list: copy the new files over your old folder.',
+    ],
+  },
+  {
+    version: '0.1',
+    date: '25 Dec 2026',
+    changes: ['First release: add a project folder and run it in one click, inside the app, with full view and logs.'],
+  },
+];
+const garudaZip = (version) => `/downloads/garuda-launcher-${version}.zip`;
+
 const Shell = ({ lock }) => {
   const [route, setRoute] = useState(readRoute);
   const [mediaOpened, setMediaOpened] = useState(route.app === 'media');
@@ -64,12 +85,23 @@ const Shell = ({ lock }) => {
               <strong>PDF Tool</strong>
               <span>Merge, split, convert, edit, sign and protect PDFs.</span>
             </a>
-            <a href="/downloads/garuda-launcher-0.1.zip" download className="pt-card">
+            <a href={garudaZip(GARUDA_RELEASES[0].version)} download className="pt-card">
               <Download size={34} />
               <strong>Garuda Launcher</strong>
-              <span>Windows app that runs your local projects in one click. Version 0.1: unzip, then open GarudaLauncher.exe.</span>
+              <span>Windows app that runs your local projects in one click. Version {GARUDA_RELEASES[0].version}: unzip, then open GarudaLauncher.exe.</span>
             </a>
           </div>
+
+          <section className="adm-releases">
+            <h2 className="px">Garuda Launcher releases</h2>
+            {GARUDA_RELEASES.map((r, i) => (
+              <article key={r.version}>
+                <h3>Version {r.version}{i === 0 && <em className="px">Latest</em>}</h3>
+                <p>{r.date} · <a href={garudaZip(r.version)} download>Download</a></p>
+                <ul>{r.changes.map((c) => <li key={c}>{c}</li>)}</ul>
+              </article>
+            ))}
+          </section>
         </div>
       )}
 

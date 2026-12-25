@@ -105,3 +105,13 @@
 .adm-choose .pt-card svg { margin-bottom: auto; }
 .adm-choose .pt-card strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; text-transform: uppercase; }
 .adm-choose .pt-card span { display: block; }
+
+/* release notes under the admin chooser */
+.adm-releases { margin-top: 3rem; }
+.adm-releases h2 { font-size: .7rem; color: var(--dim); margin-bottom: 1rem; }
+.adm-releases article { border: 1px solid var(--line-2); background: rgba(8,8,8,.8); padding: 1.2rem 1.4rem; margin-bottom: .8rem; }
+.adm-releases h3 { font-family: var(--display); font-weight: 400; font-size: 1.4rem; text-transform: uppercase; }
+.adm-releases h3 em { font-style: normal; font-size: .55rem; color: var(--red); margin-left: .8rem; vertical-align: middle; }
+.adm-releases p { color: var(--dim); font-size: .82rem; margin: .2rem 0 .6rem; }
+.adm-releases p a { color: var(--red); text-decoration: underline; }
+.adm-releases ul { list-style: disc; padding-left: 1.1rem; font-size: .88rem; line-height: 1.7; }
