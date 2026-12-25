@@ -1,0 +1,10 @@
+{
+    "version":  "0.4",
+    "file":  "garuda-launcher-0.4.zip",
+    "sha256":  "17FFADE0638C4A1261C175BB8669D0276FA2B457CCD03C7962F32DD3079DE470",
+    "title":  "In-app updates",
+    "changes":  [
+                    "The app tells you when a newer version is out and installs it with one click. Your project list is kept.",
+                    "Click the version number to check for updates."
+                ]
+}
