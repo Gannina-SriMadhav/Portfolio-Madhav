@@ -1,5 +1,31 @@
 [
     {
+        "version":  "0.9",
+        "date":  "25 Dec 2026",
+        "title":  "Project map, more languages, faster Java",
+        "changes":  [
+                        "A live Map shows how the frontend, gateway, services and databases connect, with an explanation in plain words.",
+                        "Spring Boot services start with Java directly after their first build, which is faster.",
+                        "Detects more kinds of project: Next.js, Angular, pnpm, Yarn, Bun, Deno, .NET, Go, Rust, PHP, Ruby, Flask, Gradio and Docker Compose.",
+                        "A Project settings window for folders, ports, commands and environment variables.",
+                        "Search a log, show errors only, copy it, and get a plain-English hint for common errors."
+                    ],
+        "size":  486469
+    },
+    {
+        "version":  "0.8",
+        "date":  "25 Dec 2026",
+        "title":  "Dependable starts",
+        "changes":  [
+                        "Check setup lists what is missing: programs, Java version, databases and busy ports.",
+                        "A part shows as ready only when it answers, not just when its port is open.",
+                        "Restart one part without restarting the whole project.",
+                        "A garuda.json file in a project can say exactly how to run it.",
+                        "The newest suitable Java is chosen for each project."
+                    ],
+        "size":  476987
+    },
+    {
         "version":  "0.7",
         "date":  "25 Dec 2026",
         "title":  "Safer updates",

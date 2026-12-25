@@ -1,11 +1,14 @@
 {
-    "version":  "0.7",
-    "file":  "garuda-launcher-0.7.zip",
-    "sha256":  "D69A16CAA077605AEC8AE50210D65F04AAFAD75F232909761E481704FBEC70A7",
-    "title":  "Safer updates",
+    "version":  "0.9",
+    "file":  "garuda-launcher-0.9.zip",
+    "sha256":  "7E30F2BA761B024EB11374DD886D60138F4CFFFD011DE5224CBF412489BC4E80",
+    "title":  "Project map, more languages, faster Java",
     "changes":  [
-                    "Updates are now signed by the developer. The app refuses any update that is not.",
-                    "Automated tests run before every release."
+                    "A live Map shows how the frontend, gateway, services and databases connect, with an explanation in plain words.",
+                    "Spring Boot services start with Java directly after their first build, which is faster.",
+                    "Detects more kinds of project: Next.js, Angular, pnpm, Yarn, Bun, Deno, .NET, Go, Rust, PHP, Ruby, Flask, Gradio and Docker Compose.",
+                    "A Project settings window for folders, ports, commands and environment variables.",
+                    "Search a log, show errors only, copy it, and get a plain-English hint for common errors."
                 ],
-    "signature":  "Lx4368cEFxojAuso3QE+aFQ1NEJ//wNFEWZjL5luQ0Tbeso1H5HDxjEG/PBggCqtn+T9HwURkoyiFX8/+9gYxY3kmQ68xrY2/sayv2yK3iybpCzeZ1KTc2A31btyzxjAs+6B9RXg7ipzCiei569WnQk0SXMNfjHRe0E94VxGuoUZqPpsSVoYznRKhsO2hDvuxAk0LTudLJHLrG3TrEBQvJBZ8x9pA9GAbCk9dMrZaBhyU5HDij7cDhsqNyhaStXysjq5Y3PA1O8oM1KoMPnjutM8z0TbGEjyOdUYikOTAGexRKNxr5V+a8EzYqOKBySMbvmjULCCc5QyZpdeVflvJ8ERFSJKnUZgxpPKVlrbVHSzk0hfGhIxC7i0ilhd22YGwd7ojf6NOCIvLgQ9X1NErJX6U2BI5xe67xW99nZsQpIFtENMEBhtp6jcF0bZiMkuWsKhUVkF5z3VHu2K+4GQWLvMMjpBUgenPIdvfwGWYuW/ZnxQJmLaV9LPJfHzzpcC"
+    "signature":  "axrThPYvqxhJki9yctlrxyTsIzfBhs4CUjfB4lo1i8Nu08CsBh+r7E17P3qZhWzRT7yMfrHIkRw5yb90pX2OdZ3JM1V2WO8XRB2bMo43dzMb3ZMqsx0K6S2r5Ozr+oDK6Z3pDd8ZrtgDWalYaiMGCteNU+wtIHaTfjxOFRFFSuGCsY3Cqpct+ykvLpXGQJINhZaLK9dLQxN271FwpbUZK2XzF5GHbfsyD1elcQHi/bhKuQ2wDEotcW4pK6kTeOWUQZippHvW9GMSJJbRPOV90vwBCQculDp73J9ZLZRECRHndisl/bny/2Z18CgJE6dBDz9ho4R8Ih7eGdD1sIdqZc+IogfbeZXN7WHtykjlT5yuH7iWKKv90QOCmvZTnTtl3Vb0Vwq7SCdqHrC4YSF3W1bTU4fzlrM89pIrCo12OdsSQwNXoFie94o7YMvQrGjVXGBBcB4cmEqrEco9nO97RXWaS+cggdh7yTY1/g2slpzD14JM+n5H2RRhnI/1Slv7"
 }
