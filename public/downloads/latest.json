@@ -1,14 +1,11 @@
 {
-    "version":  "0.9",
-    "file":  "garuda-launcher-0.9.zip",
-    "sha256":  "7E30F2BA761B024EB11374DD886D60138F4CFFFD011DE5224CBF412489BC4E80",
-    "title":  "Project map, more languages, faster Java",
+    "version":  "0.10",
+    "file":  "garuda-launcher-0.10.zip",
+    "sha256":  "C0ABDBFA6A881C357A60517F85680007D1D0CE3B9495763C6D167BB5F65AA0E4",
+    "title":  "Frontend detection fix",
     "changes":  [
-                    "A live Map shows how the frontend, gateway, services and databases connect, with an explanation in plain words.",
-                    "Spring Boot services start with Java directly after their first build, which is faster.",
-                    "Detects more kinds of project: Next.js, Angular, pnpm, Yarn, Bun, Deno, .NET, Go, Rust, PHP, Ruby, Flask, Gradio and Docker Compose.",
-                    "A Project settings window for folders, ports, commands and environment variables.",
-                    "Search a log, show errors only, copy it, and get a plain-English hint for common errors."
+                    "Fixed: an Angular, Next.js, pnpm or garuda.json frontend was not always recognised as the page to open.",
+                    "The window itself is now tested automatically before each release."
                 ],
-    "signature":  "axrThPYvqxhJki9yctlrxyTsIzfBhs4CUjfB4lo1i8Nu08CsBh+r7E17P3qZhWzRT7yMfrHIkRw5yb90pX2OdZ3JM1V2WO8XRB2bMo43dzMb3ZMqsx0K6S2r5Ozr+oDK6Z3pDd8ZrtgDWalYaiMGCteNU+wtIHaTfjxOFRFFSuGCsY3Cqpct+ykvLpXGQJINhZaLK9dLQxN271FwpbUZK2XzF5GHbfsyD1elcQHi/bhKuQ2wDEotcW4pK6kTeOWUQZippHvW9GMSJJbRPOV90vwBCQculDp73J9ZLZRECRHndisl/bny/2Z18CgJE6dBDz9ho4R8Ih7eGdD1sIdqZc+IogfbeZXN7WHtykjlT5yuH7iWKKv90QOCmvZTnTtl3Vb0Vwq7SCdqHrC4YSF3W1bTU4fzlrM89pIrCo12OdsSQwNXoFie94o7YMvQrGjVXGBBcB4cmEqrEco9nO97RXWaS+cggdh7yTY1/g2slpzD14JM+n5H2RRhnI/1Slv7"
+    "signature":  "M8hY3iT00hKmWBHYtIcOrDE8dUuLGho7VFwxHzCbs7ipe3LnenUTXQI0U1iXn9G2+v7f35flwIrmz6dCINq7Qf5TaaqqZUURovZ032A1gNKgNA935bPJMVpsumhYOBoAqyPsr5gSITXLbiK21hK8GPuHk5o/oyS3kQkgtfvDKo9ho9AatDNdhAag2rxucjHNY3TjzW892v2afjGFop7Yw1XCqNVwbWeCJ2ac4fiUCrtSjF0KBXGAYVa/+WtOJO+Omyq8LG+mlWNTaUAuFoP1ir291QNWM5fPVV8OW0kmm1qO/boQeyAtxdLkazcSjvIDoG/rP1JYpPNgWuyyxtu6qb1JP9ngad9SrC6SBbHegxsVqQHtBsliWIvKsYsJNLbyCUCq85Ir2LjgmyrIvb8oWBL6Et4MIXbfSzoThGTF6RrppML2TkrKTOY2nR4Ku6qRB1aFEca0HZZhQr7GSs7+TJMCQQCgeQuZ7iUUV19Nknm4TmHf2Hex+DYpp05BmG+j"
 }

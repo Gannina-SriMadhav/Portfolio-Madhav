@@ -1,5 +1,15 @@
 [
     {
+        "version":  "0.10",
+        "date":  "26 Dec 2026",
+        "title":  "Frontend detection fix",
+        "changes":  [
+                        "Fixed: an Angular, Next.js, pnpm or garuda.json frontend was not always recognised as the page to open.",
+                        "The window itself is now tested automatically before each release."
+                    ],
+        "size":  486506
+    },
+    {
         "version":  "0.9",
         "date":  "25 Dec 2026",
         "title":  "Project map, more languages, faster Java",
