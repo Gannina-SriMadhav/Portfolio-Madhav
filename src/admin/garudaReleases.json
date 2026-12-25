@@ -1,5 +1,18 @@
 [
     {
+        "version":  "0.11",
+        "date":  "26 Dec 2026",
+        "title":  "Port fixer, database setup and guide",
+        "changes":  [
+                        "A busy port now offers a free one, or closes the program holding it, in one click.",
+                        "Set up databases creates what a project needs, using your own database server or Docker.",
+                        "A built-in guide explains every button, key and colour (F1).",
+                        "A progress view shows each part while a project starts.",
+                        "Smoother animations and short notices."
+                    ],
+        "size":  497384
+    },
+    {
         "version":  "0.10",
         "date":  "26 Dec 2026",
         "title":  "Frontend detection fix",

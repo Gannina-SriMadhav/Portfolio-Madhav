@@ -1,11 +1,14 @@
 {
-    "version":  "0.10",
-    "file":  "garuda-launcher-0.10.zip",
-    "sha256":  "C0ABDBFA6A881C357A60517F85680007D1D0CE3B9495763C6D167BB5F65AA0E4",
-    "title":  "Frontend detection fix",
+    "version":  "0.11",
+    "file":  "garuda-launcher-0.11.zip",
+    "sha256":  "D8C3BDE68F6231F2F6C7C14445061F19FED4087175FC75D0E21B51F88FC31456",
+    "title":  "Port fixer, database setup and guide",
     "changes":  [
-                    "Fixed: an Angular, Next.js, pnpm or garuda.json frontend was not always recognised as the page to open.",
-                    "The window itself is now tested automatically before each release."
+                    "A busy port now offers a free one, or closes the program holding it, in one click.",
+                    "Set up databases creates what a project needs, using your own database server or Docker.",
+                    "A built-in guide explains every button, key and colour (F1).",
+                    "A progress view shows each part while a project starts.",
+                    "Smoother animations and short notices."
                 ],
-    "signature":  "M8hY3iT00hKmWBHYtIcOrDE8dUuLGho7VFwxHzCbs7ipe3LnenUTXQI0U1iXn9G2+v7f35flwIrmz6dCINq7Qf5TaaqqZUURovZ032A1gNKgNA935bPJMVpsumhYOBoAqyPsr5gSITXLbiK21hK8GPuHk5o/oyS3kQkgtfvDKo9ho9AatDNdhAag2rxucjHNY3TjzW892v2afjGFop7Yw1XCqNVwbWeCJ2ac4fiUCrtSjF0KBXGAYVa/+WtOJO+Omyq8LG+mlWNTaUAuFoP1ir291QNWM5fPVV8OW0kmm1qO/boQeyAtxdLkazcSjvIDoG/rP1JYpPNgWuyyxtu6qb1JP9ngad9SrC6SBbHegxsVqQHtBsliWIvKsYsJNLbyCUCq85Ir2LjgmyrIvb8oWBL6Et4MIXbfSzoThGTF6RrppML2TkrKTOY2nR4Ku6qRB1aFEca0HZZhQr7GSs7+TJMCQQCgeQuZ7iUUV19Nknm4TmHf2Hex+DYpp05BmG+j"
+    "signature":  "b5y5MY8n7EsuNYCb02JrL06lP0hQO3u0C+YKmNGC6dlABh7jzXrgiI/C4lz3UdmcmWlevT4SdUQG1RFaYAer/f2cJLUWjicsnCkVOOI/yviub7d6T6iWSPiNee4xRluyTWj+qNLanPxH8mJU/mpK4EluVomeKW2adIXIRTTuaWTp0TKpLOZzgOGDKj0nT16kexl6/q4UnTURULA7aEy4gdXom03088ePuS0UBWGJnXc623m4uARsEUZanLlL6My8nREjyIza4N5Vxe5QolLW4iEJN2rCoYICiwZgtieg0acxMk7ooGesql9i1yFRdkP8FWM+PgN2DzcOWyu4i1P9lU9dXR0c1qPWsyBiS/dX3fpd1deflUlpRzvQAskwaysEQL8DHqHgJLNGFFtbF8QuNHxGIPXI4kbDnbvswLy3GnlBQxlc+Pu0tYPXZ0KyETWlXEgFxcL042A9aG4T1ypJpmVdP1WoZUKc9sd+iSSnx+djrEFbZhBX27tA6FQZYleC"
 }
