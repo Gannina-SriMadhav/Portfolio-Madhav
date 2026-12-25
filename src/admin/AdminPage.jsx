@@ -1,7 +1,7 @@
 import './admin.css';
 import './pdftool/pdftool.css';
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { FileStack, Send } from 'lucide-react';
+import { Download, FileStack, Send } from 'lucide-react';
 import Logo from '../components/Logo';
 import AdminGate from './AdminGate';
 import MediaBridge from './mediabridge/MediaBridge';
@@ -63,6 +63,11 @@ const Shell = ({ lock }) => {
               <FileStack size={34} />
               <strong>PDF Tool</strong>
               <span>Merge, split, convert, edit, sign and protect PDFs.</span>
+            </a>
+            <a href="/downloads/garuda-launcher-0.1.zip" download className="pt-card">
+              <Download size={34} />
+              <strong>Garuda Launcher</strong>
+              <span>Windows app that runs your local projects in one click. Version 0.1: unzip, then open GarudaLauncher.exe.</span>
             </a>
           </div>
         </div>
