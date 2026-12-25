@@ -1,12 +1,13 @@
 {
-    "version":  "0.5",
-    "file":  "garuda-launcher-0.5.zip",
-    "sha256":  "CE7D6752DABC5A778BAE587E22658066D8CC4664567F57967F9A7D2526E638FB",
-    "title":  "New look and Garuda intro",
+    "version":  "0.6",
+    "file":  "garuda-launcher-0.6.zip",
+    "sha256":  "65D35C460569AADEC027D9E768BE2E18022B7F20A2FB8D7D9D4D58FE236CAC7E",
+    "title":  "Login fix and update hint",
     "changes":  [
-                    "An animated Garuda intro when the app opens. Click to skip it, or turn it off in the gear menu.",
-                    "A dark and gold design with fewer buttons; other actions are in the more and gear menus, or on right-click.",
-                    "A dashboard with project counts, live processor and memory graphs, and each project\u0027s parts and ports.",
-                    "Project search (Ctrl+F), Enter to open and F5 to refresh the page."
+                    "Fixed: logins and other requests failed when the backend only accepts the page from one port, such as 5173.",
+                    "A bar across the top tells you when a new version is out. Tap it to update.",
+                    "Log tabs show ! when that part has logged an error.",
+                    "Save a problem report from the more menu, to send to whoever is helping you.",
+                    "The page reloads by itself once the whole backend is ready, and startup uses less memory."
                 ]
 }
