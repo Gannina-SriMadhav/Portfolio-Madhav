@@ -1,13 +1,11 @@
 {
-    "version":  "0.6",
-    "file":  "garuda-launcher-0.6.zip",
-    "sha256":  "65D35C460569AADEC027D9E768BE2E18022B7F20A2FB8D7D9D4D58FE236CAC7E",
-    "title":  "Login fix and update hint",
+    "version":  "0.7",
+    "file":  "garuda-launcher-0.7.zip",
+    "sha256":  "D69A16CAA077605AEC8AE50210D65F04AAFAD75F232909761E481704FBEC70A7",
+    "title":  "Safer updates",
     "changes":  [
-                    "Fixed: logins and other requests failed when the backend only accepts the page from one port, such as 5173.",
-                    "A bar across the top tells you when a new version is out. Tap it to update.",
-                    "Log tabs show ! when that part has logged an error.",
-                    "Save a problem report from the more menu, to send to whoever is helping you.",
-                    "The page reloads by itself once the whole backend is ready, and startup uses less memory."
-                ]
+                    "Updates are now signed by the developer. The app refuses any update that is not.",
+                    "Automated tests run before every release."
+                ],
+    "signature":  "Lx4368cEFxojAuso3QE+aFQ1NEJ//wNFEWZjL5luQ0Tbeso1H5HDxjEG/PBggCqtn+T9HwURkoyiFX8/+9gYxY3kmQ68xrY2/sayv2yK3iybpCzeZ1KTc2A31btyzxjAs+6B9RXg7ipzCiei569WnQk0SXMNfjHRe0E94VxGuoUZqPpsSVoYznRKhsO2hDvuxAk0LTudLJHLrG3TrEBQvJBZ8x9pA9GAbCk9dMrZaBhyU5HDij7cDhsqNyhaStXysjq5Y3PA1O8oM1KoMPnjutM8z0TbGEjyOdUYikOTAGexRKNxr5V+a8EzYqOKBySMbvmjULCCc5QyZpdeVflvJ8ERFSJKnUZgxpPKVlrbVHSzk0hfGhIxC7i0ilhd22YGwd7ojf6NOCIvLgQ9X1NErJX6U2BI5xe67xW99nZsQpIFtENMEBhtp6jcF0bZiMkuWsKhUVkF5z3VHu2K+4GQWLvMMjpBUgenPIdvfwGWYuW/ZnxQJmLaV9LPJfHzzpcC"
 }
