@@ -4,6 +4,7 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { Download, FileStack, Send } from 'lucide-react';
 import Logo from '../components/Logo';
 import AdminGate from './AdminGate';
+import GarudaReleases, { garudaZip, latestRelease } from './GarudaReleases';
 import MediaBridge from './mediabridge/MediaBridge';
 import { confirmDiscard } from './mediabridge/utils/unsaved';
 
@@ -19,27 +20,6 @@ const readRoute = () => {
   const [, , app = '', tool = ''] = window.location.hash.split('/');
   return { app, tool };
 };
-
-/** Newest first. The first entry is what the download card gives. */
-const GARUDA_RELEASES = [
-  {
-    version: '0.2',
-    date: '25 Dec 2026',
-    changes: [
-      'Spring Boot backends without a Maven wrapper (common with Spring Tool Suite) now start.',
-      'Spring Boot projects that use a Gradle wrapper are detected.',
-      'Add folder looks one level deeper for frontend and backend folders.',
-      'Java is found in more places, with a clear message when no JDK is installed.',
-      'Updating keeps your project list: copy the new files over your old folder.',
-    ],
-  },
-  {
-    version: '0.1',
-    date: '25 Dec 2026',
-    changes: ['First release: add a project folder and run it in one click, inside the app, with full view and logs.'],
-  },
-];
-const garudaZip = (version) => `/downloads/garuda-launcher-${version}.zip`;
 
 const Shell = ({ lock }) => {
   const [route, setRoute] = useState(readRoute);
@@ -57,7 +37,7 @@ const Shell = ({ lock }) => {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  const where = { media: 'ADMIN / MEDIABRIDGE', pdf: 'ADMIN / PDF TOOL' }[route.app] || 'ADMIN';
+  const where = { media: 'ADMIN / MEDIABRIDGE', pdf: 'ADMIN / PDF TOOL', releases: 'ADMIN / GARUDA RELEASES' }[route.app] || 'ADMIN';
 
   return (
     <div className="adm">
@@ -85,25 +65,20 @@ const Shell = ({ lock }) => {
               <strong>PDF Tool</strong>
               <span>Merge, split, convert, edit, sign and protect PDFs.</span>
             </a>
-            <a href={garudaZip(GARUDA_RELEASES[0].version)} download className="pt-card">
+            <div className="pt-card rel-card">
               <Download size={34} />
               <strong>Garuda Launcher</strong>
-              <span>Windows app that runs your local projects in one click. Version {GARUDA_RELEASES[0].version}: unzip, then open GarudaLauncher.exe.</span>
-            </a>
+              <span>Windows app that runs your local projects in one click.</span>
+              <div className="rel-actions">
+                <a href={garudaZip(latestRelease.version)} download>Download {latestRelease.version}</a>
+                <a href="#/admin/releases">Releases</a>
+              </div>
+            </div>
           </div>
-
-          <section className="adm-releases">
-            <h2 className="px">Garuda Launcher releases</h2>
-            {GARUDA_RELEASES.map((r, i) => (
-              <article key={r.version}>
-                <h3>Version {r.version}{i === 0 && <em className="px">Latest</em>}</h3>
-                <p>{r.date} · <a href={garudaZip(r.version)} download>Download</a></p>
-                <ul>{r.changes.map((c) => <li key={c}>{c}</li>)}</ul>
-              </article>
-            ))}
-          </section>
         </div>
       )}
+
+      {route.app === 'releases' && <GarudaReleases />}
 
       {/* Once opened, MediaBridge stays mounted so its session and received files survive switching tools. */}
       {mediaOpened && (

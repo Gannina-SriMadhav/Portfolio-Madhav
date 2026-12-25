@@ -1,0 +1,38 @@
+[
+    {
+        "version":  "0.3",
+        "date":  "25 Dec 2026",
+        "title":  "Separate logs, microservices and faster opening",
+        "changes":  [
+                        "Fixed: a backend could be reported as taking too long because the launcher read the port from an error message.",
+                        "Each part of a project has its own log tab: frontend and every backend service.",
+                        "Services start together, and the page opens as soon as the frontend is ready.",
+                        "A Eureka server is started for Spring projects that expect one but do not include it.",
+                        "A clear message when a service needs a database that is not running.",
+                        "The version number is shown in the app."
+                    ],
+        "size":  454236
+    },
+    {
+        "version":  "0.2",
+        "date":  "25 Dec 2026",
+        "title":  "Spring Boot support",
+        "changes":  [
+                        "Spring Boot backends without a Maven wrapper (common with Spring Tool Suite) now start.",
+                        "Spring Boot projects that use a Gradle wrapper are detected.",
+                        "Add folder looks one level deeper for frontend and backend folders.",
+                        "Java is found in more places, with a clear message when no JDK is installed.",
+                        "Updating keeps your project list: copy the new files over your old folder."
+                    ],
+        "size":  448162
+    },
+    {
+        "version":  "0.1",
+        "date":  "25 Dec 2026",
+        "title":  "First release",
+        "changes":  [
+                        "Add a project folder and run it in one click, inside the app, with full view and logs."
+                    ],
+        "size":  444258
+    }
+]
