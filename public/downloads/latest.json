@@ -1,10 +1,12 @@
 {
-    "version":  "0.4",
-    "file":  "garuda-launcher-0.4.zip",
-    "sha256":  "17FFADE0638C4A1261C175BB8669D0276FA2B457CCD03C7962F32DD3079DE470",
-    "title":  "In-app updates",
+    "version":  "0.5",
+    "file":  "garuda-launcher-0.5.zip",
+    "sha256":  "CE7D6752DABC5A778BAE587E22658066D8CC4664567F57967F9A7D2526E638FB",
+    "title":  "New look and Garuda intro",
     "changes":  [
-                    "The app tells you when a newer version is out and installs it with one click. Your project list is kept.",
-                    "Click the version number to check for updates."
+                    "An animated Garuda intro when the app opens. Click to skip it, or turn it off in the gear menu.",
+                    "A dark and gold design with fewer buttons; other actions are in the more and gear menus, or on right-click.",
+                    "A dashboard with project counts, live processor and memory graphs, and each project\u0027s parts and ports.",
+                    "Project search (Ctrl+F), Enter to open and F5 to refresh the page."
                 ]
 }

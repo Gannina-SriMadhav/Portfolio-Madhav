@@ -1,5 +1,17 @@
 [
     {
+        "version":  "0.5",
+        "date":  "25 Dec 2026",
+        "title":  "New look and Garuda intro",
+        "changes":  [
+                        "An animated Garuda intro when the app opens. Click to skip it, or turn it off in the gear menu.",
+                        "A dark and gold design with fewer buttons; other actions are in the more and gear menus, or on right-click.",
+                        "A dashboard with project counts, live processor and memory graphs, and each project\u0027s parts and ports.",
+                        "Project search (Ctrl+F), Enter to open and F5 to refresh the page."
+                    ],
+        "size":  466862
+    },
+    {
         "version":  "0.4",
         "date":  "25 Dec 2026",
         "title":  "In-app updates",
