@@ -1,14 +1,12 @@
 {
-    "version":  "0.12",
-    "file":  "garuda-launcher-0.12.zip",
-    "sha256":  "94476AB15BAF66275955AEE625E0DAB891C7A99E2CB6580B51E7E27244B4E24F",
-    "title":  "Fire theme, and projects that are not websites",
+    "version":  "0.13",
+    "file":  "garuda-launcher-0.13.zip",
+    "sha256":  "B05C453F30F7ED4EED16053D8A95E87125791B9F92905F83537D9C78006562ED",
+    "title":  "Page errors and low memory mode",
     "changes":  [
-                    "Add a project that is not a website: its reports, charts, tables, documents and code show inside the app.",
-                    "Python scripts can be run from that view, and other files opened with their own program.",
-                    "PyCharm projects: the run configuration and the project\u0027s own environment are used; a missing one is created.",
-                    "A fire-red design with a simpler overview.",
-                    "One switch for App, Log and Map, and a shorter menu."
+                    "Page errors: failed requests, the server\u0027s reply and errors in the page\u0027s code are listed under Log.",
+                    "Java parts now start in low memory mode. A part it does not suit restarts without it, and it can be turned off in Project settings.",
+                    "Memory in use is shown for the project and for each part."
                 ],
-    "signature":  "XN8woxsmdh+g7Xzqh8J1a4R9QVGviSvIltF3hsOfBgx47sWCPJ4Qgot35zMsbOCeP4IAisRoXmcMwJdlfuux34J13oj0UkMwjivbjHACwCfHqKVwMd3jQTLFNJR8l1pPfuQbvPdSS7EZbpBr0PHN7nl8OpPQHdB5yADPPKHw8GxPkwwEg2TIQRD3PpHSdFUZj5bzj2e4zr1LHHX+ncYWo6LHOHigDTQ4GAm8RDm+lPBkxBjM/Cwe5BK6u2Ey2SlyMetJaFz/EzGIKcuvwiYPFzfHnfI/2Lf52uL0Bmq94IFZL0OV363pj8AdDGTV7lPyBtYi4jZUXnKbL+137/zP0KPyLMnWkMoT+56glnPGh6tlriNTVLNOxR2vLHdBC6m4fy4qyj+jnl2bEzGNQWdRIxpqh4dXQXiFCObw/DiPCyahtBWS3SVBPWohiyWFfDuTjxUKrs3jsafDqxJWsJU5wCGiz/VNHEQuNFUlc5Ge2F4Yh5ELsvLDlJXw2p6FSBi4"
+    "signature":  "WQZ7CqMlht3Nw9fHFhYzngp8c6Q/I097bgm00RcyvLAy4RCW9QLWL15Z8IG1q0ZixjOG5g/VTupSWq1E4hdfw1V4r4Gp8Me8z16Dppecxr9sW1kU4zdpmo9NLlcAzflXEQsp+wpYb4uC7QUwVpHP27j73GTrHc1QbA0RX6HuAegDdYZz9D2ItAKjw9S50//Qi+BfF/9VDrPO7firtf5RGyLJivmziOhxeXO3w6NiqutlwcgRUVXGmNL4GzJlFPGc77XxemBMY8IXQ3+TLAG6XwMcvCx0fs+P0ssrKtbYoBG8lBod0cN3p9GV6koWMY6B0ssmRIsaS4LBWio1qhCQONJ8W7QnyTLF9qZLvf3OZfMLjczjvKjd0X9T83igZ4uJN+MFc6dkLfunXmnDjgn6YHhr9P/6nOt0atvcshU1THjUyb0Ten/1JyBiVLhlNCutEt5hbr61KysvU7F+aflrQp/sejbX1Bzft4ei0xUdsmJ0fdcE16E36WzkPInMtvdS"
 }

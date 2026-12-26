@@ -1,5 +1,16 @@
 [
     {
+        "version":  "0.13",
+        "date":  "26 Dec 2026",
+        "title":  "Page errors and low memory mode",
+        "changes":  [
+                        "Page errors: failed requests, the server\u0027s reply and errors in the page\u0027s code are listed under Log.",
+                        "Java parts now start in low memory mode. A part it does not suit restarts without it, and it can be turned off in Project settings.",
+                        "Memory in use is shown for the project and for each part."
+                    ],
+        "size":  510881
+    },
+    {
         "version":  "0.12",
         "date":  "26 Dec 2026",
         "title":  "Fire theme, and projects that are not websites",
