@@ -1,14 +1,14 @@
 {
-    "version":  "0.11",
-    "file":  "garuda-launcher-0.11.zip",
-    "sha256":  "D8C3BDE68F6231F2F6C7C14445061F19FED4087175FC75D0E21B51F88FC31456",
-    "title":  "Port fixer, database setup and guide",
+    "version":  "0.12",
+    "file":  "garuda-launcher-0.12.zip",
+    "sha256":  "169D655FC70756A93D27303D39BC578E9E53DCA70DDEAE8E9E2750C2F3630127",
+    "title":  "Fire theme, and projects that are not websites",
     "changes":  [
-                    "A busy port now offers a free one, or closes the program holding it, in one click.",
-                    "Set up databases creates what a project needs, using your own database server or Docker.",
-                    "A built-in guide explains every button, key and colour (F1).",
-                    "A progress view shows each part while a project starts.",
-                    "Smoother animations and short notices."
+                    "Add a project that is not a website: its reports, charts, tables, documents and code show inside the app.",
+                    "Python scripts can be run from that view, and other files opened with their own program.",
+                    "PyCharm projects: the run configuration and the project\u0027s own environment are used; a missing one is created.",
+                    "A fire-red design with a simpler overview.",
+                    "One switch for App, Log and Map, and a shorter menu."
                 ],
-    "signature":  "b5y5MY8n7EsuNYCb02JrL06lP0hQO3u0C+YKmNGC6dlABh7jzXrgiI/C4lz3UdmcmWlevT4SdUQG1RFaYAer/f2cJLUWjicsnCkVOOI/yviub7d6T6iWSPiNee4xRluyTWj+qNLanPxH8mJU/mpK4EluVomeKW2adIXIRTTuaWTp0TKpLOZzgOGDKj0nT16kexl6/q4UnTURULA7aEy4gdXom03088ePuS0UBWGJnXc623m4uARsEUZanLlL6My8nREjyIza4N5Vxe5QolLW4iEJN2rCoYICiwZgtieg0acxMk7ooGesql9i1yFRdkP8FWM+PgN2DzcOWyu4i1P9lU9dXR0c1qPWsyBiS/dX3fpd1deflUlpRzvQAskwaysEQL8DHqHgJLNGFFtbF8QuNHxGIPXI4kbDnbvswLy3GnlBQxlc+Pu0tYPXZ0KyETWlXEgFxcL042A9aG4T1ypJpmVdP1WoZUKc9sd+iSSnx+djrEFbZhBX27tA6FQZYleC"
+    "signature":  "OXyRO//gV/xtLBREELD6EDFVvI1fSSNX1KPq9xj4v246UrmgYVXCdCyX5PZsP+Bk/hPygjgfuvdE/al+4H56PhjZ4TmoxuFdLpP5OJIDZzhqeOdV7wMnHB+EDaMMy9r2uQ5qjhGjPDn+iPz/+7B6cBuOtVxVX+1181lMNF2CDfkx1HTs20zr4iKXdp/H7TkoPdSWEqvp7lUnnM43YBHFmK9IPfx1jAoErZ+m8R+RmTCUI4GCSaT6h+FkFC2L3/ne4Upq2fDOqFFNBDMHBED1K4jTpm4uV741yLrl92ksvAM0XbkrwO+xiDqRILhqtQTQiG7nsMbOPFxw1TAnSuXM74UDNq6G6RcVKiUjEWFwerBJN9EMOVNqDJlonVOItbV1eZ3ORqE2DGTu1/unxq1P+2pAImgKxKZpswWUT2nNhFLRrgSfF/kRHkhhy1MOMQ9h9CfrFBz43pVEbIm6cVRoRmNQFTVnYKmEuyE/fYGpqxpQ4KHVVZIF67l+m72bR4xv"
 }

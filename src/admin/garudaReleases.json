@@ -1,5 +1,18 @@
 [
     {
+        "version":  "0.12",
+        "date":  "26 Dec 2026",
+        "title":  "Fire theme, and projects that are not websites",
+        "changes":  [
+                        "Add a project that is not a website: its reports, charts, tables, documents and code show inside the app.",
+                        "Python scripts can be run from that view, and other files opened with their own program.",
+                        "PyCharm projects: the run configuration and the project\u0027s own environment are used; a missing one is created.",
+                        "A fire-red design with a simpler overview.",
+                        "One switch for App, Log and Map, and a shorter menu."
+                    ],
+        "size":  504126
+    },
+    {
         "version":  "0.11",
         "date":  "26 Dec 2026",
         "title":  "Port fixer, database setup and guide",
