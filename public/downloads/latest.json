@@ -1,7 +1,7 @@
 {
     "version":  "0.12",
     "file":  "garuda-launcher-0.12.zip",
-    "sha256":  "169D655FC70756A93D27303D39BC578E9E53DCA70DDEAE8E9E2750C2F3630127",
+    "sha256":  "94476AB15BAF66275955AEE625E0DAB891C7A99E2CB6580B51E7E27244B4E24F",
     "title":  "Fire theme, and projects that are not websites",
     "changes":  [
                     "Add a project that is not a website: its reports, charts, tables, documents and code show inside the app.",
@@ -10,5 +10,5 @@
                     "A fire-red design with a simpler overview.",
                     "One switch for App, Log and Map, and a shorter menu."
                 ],
-    "signature":  "OXyRO//gV/xtLBREELD6EDFVvI1fSSNX1KPq9xj4v246UrmgYVXCdCyX5PZsP+Bk/hPygjgfuvdE/al+4H56PhjZ4TmoxuFdLpP5OJIDZzhqeOdV7wMnHB+EDaMMy9r2uQ5qjhGjPDn+iPz/+7B6cBuOtVxVX+1181lMNF2CDfkx1HTs20zr4iKXdp/H7TkoPdSWEqvp7lUnnM43YBHFmK9IPfx1jAoErZ+m8R+RmTCUI4GCSaT6h+FkFC2L3/ne4Upq2fDOqFFNBDMHBED1K4jTpm4uV741yLrl92ksvAM0XbkrwO+xiDqRILhqtQTQiG7nsMbOPFxw1TAnSuXM74UDNq6G6RcVKiUjEWFwerBJN9EMOVNqDJlonVOItbV1eZ3ORqE2DGTu1/unxq1P+2pAImgKxKZpswWUT2nNhFLRrgSfF/kRHkhhy1MOMQ9h9CfrFBz43pVEbIm6cVRoRmNQFTVnYKmEuyE/fYGpqxpQ4KHVVZIF67l+m72bR4xv"
+    "signature":  "XN8woxsmdh+g7Xzqh8J1a4R9QVGviSvIltF3hsOfBgx47sWCPJ4Qgot35zMsbOCeP4IAisRoXmcMwJdlfuux34J13oj0UkMwjivbjHACwCfHqKVwMd3jQTLFNJR8l1pPfuQbvPdSS7EZbpBr0PHN7nl8OpPQHdB5yADPPKHw8GxPkwwEg2TIQRD3PpHSdFUZj5bzj2e4zr1LHHX+ncYWo6LHOHigDTQ4GAm8RDm+lPBkxBjM/Cwe5BK6u2Ey2SlyMetJaFz/EzGIKcuvwiYPFzfHnfI/2Lf52uL0Bmq94IFZL0OV363pj8AdDGTV7lPyBtYi4jZUXnKbL+137/zP0KPyLMnWkMoT+56glnPGh6tlriNTVLNOxR2vLHdBC6m4fy4qyj+jnl2bEzGNQWdRIxpqh4dXQXiFCObw/DiPCyahtBWS3SVBPWohiyWFfDuTjxUKrs3jsafDqxJWsJU5wCGiz/VNHEQuNFUlc5Ge2F4Yh5ELsvLDlJXw2p6FSBi4"
 }
